@@ -10,10 +10,37 @@ import { useAuth } from '../context/AuthContext';
 
 import LoginScreen from '../screens/auth/LoginScreen';
 import ProfileScreen from '../screens/common/ProfileScreen';
-import PlaceholderScreen from '../screens/common/PlaceholderScreen';
+import VolunteerFeedScreen from '../screens/volunteer/VolunteerFeedScreen';
+import WishDetailScreen from '../screens/volunteer/WishDetailScreen';
+import MySupportsScreen from '../screens/volunteer/MySupportsScreen';
+import OfficerWishesScreen from '../screens/officer/OfficerWishesScreen';
+import AddWishScreen from '../screens/officer/AddWishScreen';
+import AdminModerationScreen from '../screens/admin/AdminModerationScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+
+function VolunteerFeedStack() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: COLORS.surface },
+        headerTintColor: COLORS.text,
+      }}
+    >
+      <Stack.Screen
+        name="VolunteerFeed"
+        component={VolunteerFeedScreen}
+        options={{ title: 'Umaylar — Hayaller' }}
+      />
+      <Stack.Screen
+        name="WishDetail"
+        component={WishDetailScreen}
+        options={{ title: 'Hayal Detayı' }}
+      />
+    </Stack.Navigator>
+  );
+}
 
 function VolunteerTabs() {
   return (
@@ -35,14 +62,10 @@ function VolunteerTabs() {
     >
       <Tab.Screen
         name="Hayaller"
-        component={PlaceholderScreen}
-        initialParams={{ label: 'Gönüllü Hayal Akışı (Faz 2)' }}
+        component={VolunteerFeedStack}
+        options={{ headerShown: false }}
       />
-      <Tab.Screen
-        name="Desteklerim"
-        component={PlaceholderScreen}
-        initialParams={{ label: 'Üstlendiğim Destekler (Faz 2)' }}
-      />
+      <Tab.Screen name="Desteklerim" component={MySupportsScreen} />
       <Tab.Screen name="Profil" component={ProfileScreen} />
     </Tab.Navigator>
   );
@@ -66,16 +89,8 @@ function OfficerTabs() {
         },
       })}
     >
-      <Tab.Screen
-        name="Kurum Hayalleri"
-        component={PlaceholderScreen}
-        initialParams={{ label: 'Kurum Hayalleri Yönetimi (Faz 2)' }}
-      />
-      <Tab.Screen
-        name="Hayal Ekle"
-        component={PlaceholderScreen}
-        initialParams={{ label: 'Yeni Hayal Ekleme Formu (Faz 2)' }}
-      />
+      <Tab.Screen name="Kurum Hayalleri" component={OfficerWishesScreen} />
+      <Tab.Screen name="Hayal Ekle" component={AddWishScreen} />
       <Tab.Screen name="Profil" component={ProfileScreen} />
     </Tab.Navigator>
   );
@@ -98,11 +113,7 @@ function AdminTabs() {
         },
       })}
     >
-      <Tab.Screen
-        name="Moderasyon"
-        component={PlaceholderScreen}
-        initialParams={{ label: 'Admin Onay ve İstatistik Paneli (Faz 2)' }}
-      />
+      <Tab.Screen name="Moderasyon" component={AdminModerationScreen} />
       <Tab.Screen name="Profil" component={ProfileScreen} />
     </Tab.Navigator>
   );
