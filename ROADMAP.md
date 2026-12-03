@@ -1,77 +1,50 @@
-# Umaylar — Faz Bazlı Geliştirme ve Günlük Commit Planı
+# Umaylar — Çalışma ve Commit Planı
 
-Bu belge, **Umaylar** projesinin tek seferde değil, **sürece yayılmış günlük commit'ler**, **feature branch'ler** ve **ders müfredatı (W2–W9) eşleştirmesi** ile nasıl geliştirileceğini tanımlar.
+Projeyi tek seferde değil, parça parça ve her gün düzenli commit atarak ilerleteceğim. Her fazı kendi branch'inde geliştirip bitince `main` dalına birleştirmeyi planlıyorum.
 
----
-
-## Git & Commit Kuralları
-
-- Her faz kendi branch'inde geliştirilir ve faz tamamlandığında `main` dalına merge edilir.
-- Commit mesajları yapılan işi ve ilgili ders haftasını açıkça belirtir:
-  - Örnek: `feat(db): create SQLite tables for users, wishes and supports [W7]`
-  - Örnek: `feat(ui): add category filter chips to volunteer wish feed [W6]`
-- Her gün en az 1 anlamlı, çalışır durumda commit hedeflenir.
+Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasını da yanına ekleyeceğim (örneğin: `feat(db): add SQLite tables for wishes [W7]`).
 
 ---
 
-## Faz 0 — Proje Planlama, Mimari ve Müfredat Haritası
-- **Branch:** `main`
-- **İlişki:** *Final Proje Yönergesi (Problem Tanımı, Hedef Kitle, Mimari Planlama, Git Disiplini)*
-- [x] Proje kapsamı, 3 rol (Gönüllü / Yetkili / Admin) ve çocuk gizliliği ilkelerinin belirlenmesi (`README.md`)
-- [x] Faz bazlı geliştirme ve müfredat eşleştirme planının hazırlanması (`ROADMAP.md`)
-- [x] `.gitignore` oluşturulması ve ilk commit'in atılması
+## Faz 0 — Planlama ve İlk Commit (`main`)
+*Konu: Proje tanımı, mimari ve Git başlangıcı*
+- [x] Proje fikrini, 3 rolü ve ders konularıyla bağlantısını yaz (`README.md`)
+- [x] Aşamalı geliştirme planını çıkar (`ROADMAP.md`)
+- [x] `.gitignore` ekle ve ilk commit'i at
 
----
+## Faz 1 — Expo Kurulumu, Tasarım Temeli ve Navigasyon (`feat/setup-navigation`)
+*İlgili haftalar: W2, W3, W4*
+- [ ] Gün 2: Expo (Blank JS) projesini oluştur, `src/` klasörlerini düzenle
+- [ ] Gün 3: Ortak renk paleti ve temel bileşenleri yaz (buton, input, kart, etiket)
+- [ ] Gün 4: Gönüllü / Yetkili / Admin giriş ekranını ve her rolün kendi menü/ekran geçişlerini kur
 
-## Faz 1 — Expo İskeleti, Tema Sistemi ve Rol Bazlı Navigasyon
-- **Branch:** `feat/setup-navigation`
-- **İlişki:** **W2** (ES6 Modüller), **W3** (Components, Routing), **W4** (Expo, StyleSheet, Flexbox, `SafeAreaView`)
-- [ ] Gün 2: Expo (Blank JS) proje kurulumu ve `src/` klasör mimarisinin oluşturulması
-- [ ] Gün 3: Renk paleti, tipografi sabitleri (`src/constants/`) ve temel yeniden kullanılabilir UI bileşenleri (`Button`, `Input`, `Badge`, `EmptyState`)
-- [ ] Gün 4: Rol seçimli Giriş/Kayıt ekranı ve 3 rol için ayrı Tab + Stack navigasyon iskeleti
+## Faz 2 — Ana Ekranlar ve Formlar (`feat/core-ui-state`)
+*İlgili haftalar: W3, W6*
+- [ ] Gün 5: Gönüllü ana ekranı — hayal listesi (`FlatList`), eşya/deneyim ve maddi/manevi filtreleri
+- [ ] Gün 6: Hayal detay ekranı, destek teklifi formu ve "Desteklerim" sayfası
+- [ ] Gün 7: Yetkili ekranı — yeni hayal ekleme formu, gelen destekleri onaylama ve "Gerçekleşti" yapma
+- [ ] Gün 8: Admin ekranı — bekleyen hayalleri onaylama/reddetme ve basit özet sayıları
 
----
+## Faz 3 — Yerel Veritabanı ve Oturum (`feat/local-database`)
+*İlgili haftalar: W7*
+- [ ] Gün 9: `expo-sqlite` kurulumu, `users`, `wishes`, `supports` tabloları ve birkaç örnek veri
+- [ ] Gün 10: Ekleme, onaylama, destek olma ve güncelleme işlemlerini SQLite'a bağla
+- [ ] Gün 11: `AsyncStorage` ile giriş yapan kullanıcıyı hatırla, uygulama kapanıp açılınca veriler kaybolmasın
 
-## Faz 2 — Çekirdek Ekranlar, Formlar ve State Yönetimi
-- **Branch:** `feat/core-ui-state`
-- **İlişki:** **W3** (Props, State, Hooks, Context API, Conditional/List Rendering, Forms), **W6** (`FlatList`, `TextInput`, `TouchableOpacity`, `ScrollView`, `Image`, seçim bileşenleri)
-- [ ] Gün 5: **Gönüllü Ekranları** — Onaylı hayaller akışı (`FlatList`), Eşya/Deneyim & Maddi/Manevi filtreleri, arama
-- [ ] Gün 6: **Hayal Detay & Destek Akışı** — Hayal detayı, destek formu (doğrulama ile) ve "Desteklerim" takip ekranı
-- [ ] Gün 7: **Yetkili Ekranları** — Kurumun hayalleri listesi, "Yeni Hayal Ekle" formu, gelen destekleri onaylama ve "Gerçekleşti" işaretleme
-- [ ] Gün 8: **Admin Ekranları** — Onay bekleyen hayallerin moderasyonu (Onayla / Reddet) ve özet istatistik paneli
+## Faz 4 — API Bağlantısı ve Hata Yönetimi (`feat/api-error-handling`)
+*İlgili haftalar: W8*
+- [ ] Gün 12: Ücretsiz bir açık API ile şehir/konum bilgisini çek, yüklenme (`ActivityIndicator`) ekle
+- [ ] Gün 13: Boş liste, hatalı form girişi ve internet yok durumları için anlaşılır uyarılar ekle
 
----
+## Faz 5 — Kamera, Bildirim, Harita ve Ekstralar (`feat/device-features`)
+*İlgili haftalar: W9 + Bonuslar*
+- [ ] Gün 14: `expo-camera` ile yetkilinin hayal veya teşekkür fotoğrafı ekleyebilmesi
+- [ ] Gün 15: `expo-notifications` ile destek onayı ve hayal gerçekleşme bildirimi
+- [ ] Gün 16: WebView + Leaflet kullanarak şehir bazlı basit hayal haritası
+- [ ] Gün 17: *(Bonus)* TR/EN dil seçeneği ve okunabilirlik/erişilebilirlik düzenlemeleri
 
-## Faz 3 — Kalıcı Veri Katmanı (SQLite & AsyncStorage)
-- **Branch:** `feat/local-database`
-- **İlişki:** **W7** (`expo-sqlite`, `AsyncStorage`, ilişkisel veri modelleme ve kalıcılık)
-- [ ] Gün 9: `expo-sqlite` veritabanı başlatma, `users`, `wishes`, `supports` tabloları ve başlangıç demo verileri (seed)
-- [ ] Gün 10: Tüm CRUD işlemlerinin (hayal ekleme, admin onayı, gönüllü desteği, gerçekleşme durumu) SQLite'a bağlanması
-- [ ] Gün 11: `AsyncStorage` ile oturumun korunması (uygulama kapanıp açılınca oturum ve verilerin kalıcı olması)
-
----
-
-## Faz 4 — Ağ / API İletişimi, Yüklenme ve Hata Yönetimi
-- **Branch:** `feat/api-error-handling`
-- **İlişki:** **W8** (`axios`/`fetch`, `async/await`, REST API, `LoadingStates`, `ErrorHandling`)
-- [ ] Gün 12: Açık REST API entegrasyonu (şehir/konum çözümleme veya ilham/bilgi servisi) + yüklenme göstergeleri (`ActivityIndicator`)
-- [ ] Gün 13: Edge-case ve hata yönetimi (boş listeler, geçersiz form girdileri, internet bağlantısı yoksa kullanıcı dostu geri bildirim)
-
----
-
-## Faz 5 — Cihaz Özellikleri ve Bonuslar
-- **Branch:** `feat/device-features`
-- **İlişki:** **W9** (`expo-camera`, `expo-notifications`, Leaflet Harita) & *Bonus Kriterler (i18n, Erişilebilirlik)*
-- [ ] Gün 14: `expo-camera` entegrasyonu — Yetkilinin hayal görseli / gerçekleşme sonrası teşekkür görseli eklemesi (izin yönetimi ile)
-- [ ] Gün 15: `expo-notifications` entegrasyonu — Hayal onaylandığında veya destek alındığında yerel bildirim gönderimi
-- [ ] Gün 16: Leaflet (`react-native-webview`) ile **Şehir Bazlı Hayal Haritası** ekranı
-- [ ] Gün 17: *(Bonus)* TR/EN dil desteği (i18n) ve erişilebilirlik iyileştirmeleri (kontrast, dokunma alanları)
-
----
-
-## Faz 6 — Test, Cilalama, PDF Rapor ve Sunum Hazırlığı
-- **Branch:** `chore/polish-and-docs`
-- **İlişki:** *Functionality & Stability, Bonus Tests, Documentation & Presentation*
-- [ ] Gün 18: Temel unit testler (filtreleme, doğrulama, veri yardımcı fonksiyonları) ve uçtan uca akış kontrolü
-- [ ] Gün 19: Her ekranın ekran görüntülerinin alınması, `README.md` kurulum adımlarının güncellenmesi
-- [ ] Gün 20: Final PDF raporu (proje tanımı, tech stack, kurulum, ekran görüntüleri, commit sayısı) ve 7–10 dk sunum içeriğinin hazırlanması
+## Faz 6 — Test, Son Dokunuşlar ve Teslim (`chore/polish-and-docs`)
+*Konu: Stabilite, test, rapor ve sunum*
+- [ ] Gün 18: Temel unit testler (filtreleme, form kontrolleri) ve baştan sona hata kontrolü
+- [ ] Gün 19: Tüm ekranların ekran görüntülerini al, `README.md` kurulum adımlarını tamamla
+- [ ] Gün 20: Final PDF raporunu ve 7–10 dakikalık sunumu hazırla

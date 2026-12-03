@@ -1,89 +1,64 @@
 # Umaylar
 
-> **Çocukların hayallerini gönüllülerle buluşturan güvenli sosyal dayanışma mobil uygulaması**
+Kimsesiz çocuklar yurdu ve çocuk evlerinde kalan çocukların hayallerini, onlara destek olmak isteyen gönüllülerle buluşturan mobil uygulama.
 
-*Mobile Application Development* dersi final projesi kapsamında **React Native (Expo)** ile geliştirilmektedir.
+*Mobile Application Development* dersi final projesi olarak **React Native (Expo)** ile geliştiriyorum.
 
----
+## Fikir Nereden Çıktı?
 
-## 1. Problem Tanımı ve Amaç
+Çocuk evlerinde kalan çocukların bazen bir eşya (bisiklet, boya seti, kitap gibi) bazen de bir deneyim (tiyatroya gitmek, itfaiye aracını yakından görmek, maça gitmek gibi) hayali oluyor. Dışarıda da bu hayalleri gerçekleştirmek isteyen pek çok gönüllü var ama ikisini güvenli bir şekilde bir araya getiren sade bir ortam yok.
 
-Çocuk evleri ve sevgi evleri gibi kurumlarda kalan çocukların hem **eşya** (bisiklet, resim seti, kitap vb.) hem de **deneyim** (itfaiye aracına binmek, tiyatroya gitmek, spor maçı izlemek vb.) hayalleri, çoğu zaman bu hayalleri gerçekleştirmek isteyen gönüllülerle sistematik ve güvenli bir biçimde buluşamamaktadır.
+Uygulamanın adı olan **Umaylar**, Türk mitolojisinde çocukları koruyan *Umay*'dan geliyor. Çocukların gizliliğini korumak için gerçek isimleri ya da yüz fotoğrafları kesinlikle paylaşılmıyor; hayalleri sadece kurum yetkilileri yaş ve kısa bir notla giriyor, admin onayladıktan sonra gönüllülere açılıyor.
 
-**Umaylar**, Türk mitolojisinde çocukların koruyucusu olan *Umay*'dan ilham alır. Kurum yetkililerinin çocukların hayallerini gizlilik ilkelerine uygun şekilde paylaşmasını, admin onayından geçmesini ve gönüllülerin maddi veya manevi destekle bu hayalleri gerçekleştirmesini sağlayan uçtan uca bir mobil platform sunar.
+## Uygulamadaki 3 Rol
 
-### Çocuk Gizliliği ve Güvenlik İlkeleri
-- Çocukların gerçek ad-soyad, kimlik bilgisi veya yüz fotoğrafları platformda **paylaşılmaz**.
-- Hayaller yalnızca **yaş, takma ad/baş harf, şehir/kurum ve hayal açıklaması** ile yayınlanır.
-- Her hayal önce **Kurum Yetkilisi** tarafından oluşturulur, ardından **Admin onayından** geçtikten sonra gönüllülere açılır.
+- **Gönüllü:** Onaylanmış hayallere göz atar; eşya/deneyim ya da maddi/manevi destek türüne göre filtreler, seçtiği hayali üstlenip destek teklifi bırakır ve sürecini takip eder.
+- **Yetkili (Yurt Görevlisi):** Kurumu adına yeni hayal ekler, gönüllülerden gelen destek tekliflerini görüp onaylar ve hayal gerçekleştiğinde teşekkür notuyla birlikte durumu günceller.
+- **Admin:** Yetkililerin eklediği hayalleri yayınlanmadan önce kontrol edip onaylar (veya reddeder) ve genel durumu takip eder.
 
----
+## Kullanılan Teknolojiler
 
-## 2. Hedef Kitle ve Kullanıcı Rolleri
+- **React Native + Expo (JavaScript):** Ders boyunca kullandığımız yapı; hem Android hem iOS'ta Expo Go üzerinden kolayca test edilebiliyor.
+- **React Navigation:** Rol bazlı ekran geçişleri ve alt menü (tab) yapısı.
+- **Context API + Hooks:** Giriş yapan kullanıcının rolünü ve uygulama içi verileri ekranlar arasında paylaşmak için.
+- **expo-sqlite & AsyncStorage:** Hayalleri, kullanıcıları ve destek kayıtlarını telefonun kendi veritabanında saklamak; oturum bilgisini korumak için.
+- **Axios / Fetch:** Şehir/konum gibi dış verileri çekerken yüklenme ve hata durumlarını yönetmek için.
+- **expo-camera, expo-notifications, Leaflet (WebView):** Hayal/teşekkür görseli ekleme, durum bildirimleri ve şehir bazlı harita görünümü için.
 
-| Rol | Sorumluluklar ve Temel Akış |
-| :--- | :--- |
-| **Gönüllü (Volunteer)** | Onaylı hayalleri keşfeder; tür (*Eşya / Deneyim*), destek şekli (*Maddi / Manevi*) ve şehre göre filtreler; hayal detayını inceler, destek talebi oluşturur ve üstlendiği hayallerin durumunu takip eder. |
-| **Yetkili (Institution Officer)** | Kurumu adına yeni hayal ekler (görsel/çizim ekleme dahil), hayallere gelen gönüllü destek taleplerini inceler, onaylar ve hayal gerçekleştiğinde teşekkür notuyla birlikte *"Gerçekleşti"* olarak işaretler. |
-| **Admin (System Admin)** | Yeni eklenen hayalleri ve yetkili taleplerini denetler/onaylar, uygunsuz kayıtları reddeder ve sistem geneli özet istatistikleri görüntüler. |
+## Ders Konularıyla İlişkisi
 
----
+Projedeki her bölümü derste işlediğimiz haftalara göre kurguladım:
 
-## 3. Teknoloji Yığını (Tech Stack)
+- **W2 (JS & ES6):** Filtreleme, istatistik hesaplama ve yardımcı fonksiyonlar.
+- **W3 (React & Hooks):** Bileşen yapısı, `useState`, `useEffect`, Context API ve form yönetimi.
+- **W4 (React Native & Expo):** Proje kurulumu, Flexbox düzeni, `StyleSheet` ve `SafeAreaView`.
+- **W6 (Temel Bileşenler):** `FlatList` ile hayal listesi, `TextInput`, `TouchableOpacity`, `ScrollView`, `Image`.
+- **W7 (Veritabanı & Depolama):** `expo-sqlite` ile `users`, `wishes`, `supports` tabloları ve `AsyncStorage` ile oturum saklama.
+- **W8 (Ağ & API):** `axios`/`fetch`, `async/await`, yüklenme göstergeleri ve hata/internet yok durumları.
+- **W9 (Cihaz Özellikleri):** Kamera, yerel bildirimler ve WebView üzerinden Leaflet harita.
 
-| Katman | Teknoloji | Seçim Gerekçesi |
-| :--- | :--- | :--- |
-| **Framework** | React Native + Expo (JavaScript) | Ders müfredatı ile birebir uyumlu, iOS & Android tek kod tabanı, Expo Go ile hızlı canlı demo |
-| **Navigasyon** | React Navigation (Stack + Bottom Tabs) | Rol bazlı ekran geçişleri ve alt sekme yapısı |
-| **State Yönetimi** | React Context API + Custom Hooks | Rol oturumu, hayal listesi ve filtre durumunun temiz paylaşımı |
-| **Yerel Veritabanı** | `expo-sqlite` | İlişkisel veri modeli (`users`, `wishes`, `supports`) ile kalıcı ve çevrimdışı çalışabilir depolama |
-| **Oturum & Tercihler** | `@react-native-async-storage/async-storage` | Aktif oturum, dil ve kullanıcı tercihlerinin saklanması |
-| **Ağ / API** | `axios` / `fetch` + `async/await` | Şehir/konum bilgisi ve açık REST API entegrasyonu, loading ve hata yönetimi |
-| **Cihaz Özellikleri** | `expo-camera`, `expo-notifications`, `react-native-webview` (Leaflet) | Görsel ekleme, durum bildirimleri ve API anahtarı gerektirmeyen şehir bazlı hayal haritası |
-
----
-
-## 4. Ders Müfredatı ile İlişkilendirme (W2 – W9)
-
-| Hafta | Ders Konusu | Umaylar Projesindeki Karşılığı |
-| :--- | :--- | :--- |
-| **W2** | JavaScript & ES6+ Temelleri | Modüler yardımcı fonksiyonlar, `map/filter/reduce` ile hayal filtreleme ve istatistik hesaplama |
-| **W3** | React Temelleri & Hooks | Fonksiyonel bileşenler, `useState`, `useEffect`, Context API ile rol/oturum paylaşımı, kontrollü formlar |
-| **W4** | React Native & Expo Mimarisi | Expo proje yapısı, Flexbox & `StyleSheet`, `SafeAreaView`, tutarlı renk/tipografi sistemi |
-| **W6** | Temel UI Bileşenleri | `FlatList` ile hayal akışı, `TextInput`, `Picker`/seçim kartları, `TouchableOpacity`, `ScrollView`, `Image` |
-| **W7** | Veri Saklama & Yerel DB | `expo-sqlite` ile ilişkisel tablolar (`users`, `wishes`, `supports`) + `AsyncStorage` oturum saklama |
-| **W8** | Ağ, REST API, Loading & Hata Yönetimi | `axios` + `async/await` ile açık API çağrıları, `ActivityIndicator` yüklenme ekranları ve hata/offline mesajları |
-| **W9** | Kamera, Bildirimler & Harita | `expo-camera` (hayal/teşekkür görseli), `expo-notifications` (onay/gerçekleşme bildirimi), Leaflet harita |
-
----
-
-## 5. Planlanan Klasör Yapısı
+## Klasör Yapısı (Planlanan)
 
 ```text
 MADproject/
-├── README.md              # Proje özeti, mimari ve müfredat eşleşmesi
-├── ROADMAP.md             # Faz bazlı geliştirme ve günlük commit planı
-├── App.js                 # Uygulama giriş noktası ve navigasyon kökü
-├── src/
-│   ├── components/        # Tekrar kullanılabilir UI bileşenleri (WishCard, RoleBadge, EmptyState...)
-│   ├── screens/           # Rol bazlı ekranlar (auth/, volunteer/, officer/, admin/)
-│   ├── navigation/        # Stack & Tab navigasyon tanımları
-│   ├── context/           # AuthContext, WishContext, Theme/Language Context
-│   ├── database/          # expo-sqlite şema, seed verileri ve CRUD fonksiyonları
-│   ├── services/          # REST API (W8) ve bildirim yardımcıları (W9)
-│   ├── constants/         # Renk paleti, tipografi, roller ve kategoriler
-│   └── utils/             # Doğrulama (validation) ve tarih/metin yardımcıları
-└── __tests__/             # Temel birim testleri (Bonus)
+├── README.md
+├── ROADMAP.md
+├── App.js
+└── src/
+    ├── components/   # Ortak kartlar, butonlar, boş durum ekranları
+    ├── screens/      # Gönüllü, Yetkili, Admin ve Giriş ekranları
+    ├── navigation/   # Stack ve Tab geçişleri
+    ├── context/      # Oturum ve hayal verisi yönetimi
+    ├── database/     # SQLite tabloları ve sorgular
+    ├── services/     # API istekleri ve bildirimler
+    ├── constants/    # Renkler, roller, kategoriler
+    └── utils/        # Form kontrolleri ve küçük yardımcılar
 ```
 
----
+## Çalışma Planı
 
-## 6. Geliştirme Takvimi
+Projeyi tek seferde yazıp bırakmak yerine aşamalara böldüm. Günlük ilerleme ve commit planı [ROADMAP.md](./ROADMAP.md) dosyasında yer alıyor.
 
-Detaylı faz planı, branch stratejisi ve günlük commit takibi için [ROADMAP.md](./ROADMAP.md) dosyasına bakınız.
+## Kurulum ve Çalıştırma
 
----
-
-## 7. Kurulum ve Çalıştırma
-
-> *Faz 1 (Expo proje kurulumu) tamamlandığında güncel kurulum ve çalıştırma komutları buraya eklenecektir.*
+*Faz 1'de Expo projesini kurduktan sonra kurulum ve çalıştırma adımlarını buraya ekleyeceğim.*
