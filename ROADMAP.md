@@ -14,16 +14,16 @@ Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasın�
 
 ## Faz 1 — Expo Kurulumu, Tasarım Temeli ve Navigasyon (`feat/setup-navigation`)
 *İlgili haftalar: W2, W3, W4*
-- [ ] Gün 2: Expo (Blank JS) projesini oluştur, `src/` klasörlerini düzenle
-- [ ] Gün 3: Ortak renk paleti ve temel bileşenleri yaz (buton, input, kart, etiket)
-- [ ] Gün 4: Gönüllü / Yetkili / Admin giriş ekranını ve her rolün kendi menü/ekran geçişlerini kur
+- [x] Gün 2: Expo (Blank JS) projesini oluştur, `src/` klasörlerini düzenle
+- [x] Gün 3: Ortak renk paleti ve temel bileşenleri yaz (buton, input, kart, etiket)
+- [x] Gün 4: Gönüllü / Yetkili / Admin giriş ekranını ve her rolün kendi menü/ekran geçişlerini kur
 
 ## Faz 2 — Ana Ekranlar ve Formlar (`feat/core-ui-state`)
 *İlgili haftalar: W3, W6*
-- [ ] Gün 5: Gönüllü ana ekranı — hayal listesi (`FlatList`), eşya/deneyim ve maddi/manevi filtreleri
-- [ ] Gün 6: Hayal detay ekranı, destek teklifi formu ve "Desteklerim" sayfası
-- [ ] Gün 7: Yetkili ekranı — yeni hayal ekleme formu, gelen destekleri onaylama ve "Gerçekleşti" yapma
-- [ ] Gün 8: Admin ekranı — bekleyen hayalleri onaylama/reddetme ve basit özet sayıları
+- [x] Gün 5: Gönüllü ana ekranı — hayal listesi (`FlatList`), eşya/deneyim ve maddi/manevi filtreleri
+- [x] Gün 6: Hayal detay ekranı, destek teklifi formu ve "Desteklerim" sayfası
+- [x] Gün 7: Yetkili ekranı — yeni hayal ekleme formu, gelen destekleri onaylama ve "Gerçekleşti" yapma
+- [x] Gün 8: Admin ekranı — bekleyen hayalleri onaylama/reddetme ve basit özet sayıları
 
 ## Faz 3 — Yerel Veritabanı ve Oturum (`feat/local-database`)
 *İlgili haftalar: W7*

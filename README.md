@@ -61,4 +61,16 @@ Projeyi tek seferde yazıp bırakmak yerine aşamalara böldüm. Günlük ilerle
 
 ## Kurulum ve Çalıştırma
 
-*Faz 1'de Expo projesini kurduktan sonra kurulum ve çalıştırma adımlarını buraya ekleyeceğim.*
+```bash
+# 1. Repoyu klonla
+git clone https://github.com/ParlakO/umaylar.git
+cd umaylar
+
+# 2. Bağımlılıkları yükle (Node.js LTS gereklidir)
+npm install
+
+# 3. Expo geliştirme sunucusunu başlat
+npx expo start
+```
+
+Telefonunda **Expo Go** uygulamasını açıp terminaldeki QR kodu okutarak (veya emülatör/web üzerinden) test edebilirsin.
