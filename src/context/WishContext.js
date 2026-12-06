@@ -1,16 +1,64 @@
-// W3 (Context API, useState) - Hayal ve destek kayıtlarının merkezi state yönetimi
-// Not: Faz 3'te bu işlemler expo-sqlite veritabanına bağlanacaktır (W7).
-import React, { createContext, useContext, useState } from 'react';
+// W3 (Context API, useEffect) & W7 (expo-sqlite) - Kalıcı veritabanı destekli state yönetimi
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { INITIAL_SUPPORTS, INITIAL_WISHES } from '../data/mockData';
 import { WISH_STATUS } from '../constants/options';
+import {
+  fetchAllSupports,
+  fetchAllWishes,
+  fulfillWishRecord,
+  initDatabase,
+  insertSupportRecord,
+  insertWishRecord,
+  updateSupportStatusRecord,
+  updateWishStatusRecord,
+} from '../database/db';
 
 const WishContext = createContext(null);
 
 export function WishProvider({ children }) {
   const [wishes, setWishes] = useState(INITIAL_WISHES);
   const [supports, setSupports] = useState(INITIAL_SUPPORTS);
+  const [dbReady, setDbReady] = useState(false);
 
-  const addWish = ({ title, description, childAlias, childAge, dreamType, supportType, city, officer }) => {
+  useEffect(() => {
+    let mounted = true;
+
+    async function bootstrapDatabase() {
+      try {
+        await initDatabase();
+        const [storedWishes, storedSupports] = await Promise.all([
+          fetchAllWishes(),
+          fetchAllSupports(),
+        ]);
+        if (mounted) {
+          setWishes(storedWishes);
+          setSupports(storedSupports);
+        }
+      } catch (err) {
+        console.warn('SQLite başlatma hatası, varsayılan veriler kullanılıyor:', err);
+      } finally {
+        if (mounted) {
+          setDbReady(true);
+        }
+      }
+    }
+
+    bootstrapDatabase();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const addWish = async ({
+    title,
+    description,
+    childAlias,
+    childAge,
+    dreamType,
+    supportType,
+    city,
+    officer,
+  }) => {
     const newWish = {
       id: `w-${Date.now()}`,
       title: title.trim(),
@@ -26,23 +74,39 @@ export function WishProvider({ children }) {
       createdAt: new Date().toISOString().slice(0, 10),
       thankYouNote: '',
     };
+
     setWishes((prev) => [newWish, ...prev]);
+    try {
+      await insertWishRecord(newWish);
+    } catch (err) {
+      console.warn('Hayal SQLite kaydı başarısız:', err);
+    }
     return newWish;
   };
 
-  const approveWish = (wishId) => {
+  const approveWish = async (wishId) => {
     setWishes((prev) =>
       prev.map((w) => (w.id === wishId ? { ...w, status: WISH_STATUS.OPEN } : w))
     );
+    try {
+      await updateWishStatusRecord(wishId, WISH_STATUS.OPEN);
+    } catch (err) {
+      console.warn('Hayal onay güncellemesi başarısız:', err);
+    }
   };
 
-  const rejectWish = (wishId) => {
+  const rejectWish = async (wishId) => {
     setWishes((prev) =>
       prev.map((w) => (w.id === wishId ? { ...w, status: WISH_STATUS.REJECTED } : w))
     );
+    try {
+      await updateWishStatusRecord(wishId, WISH_STATUS.REJECTED);
+    } catch (err) {
+      console.warn('Hayal red güncellemesi başarısız:', err);
+    }
   };
 
-  const pledgeSupport = ({ wishId, volunteer, message, contactNote }) => {
+  const pledgeSupport = async ({ wishId, volunteer, message, contactNote }) => {
     const newSupport = {
       id: `s-${Date.now()}`,
       wishId,
@@ -53,35 +117,52 @@ export function WishProvider({ children }) {
       status: 'pending',
       createdAt: new Date().toISOString().slice(0, 10),
     };
+
     setSupports((prev) => [newSupport, ...prev]);
     setWishes((prev) =>
       prev.map((w) => (w.id === wishId ? { ...w, status: WISH_STATUS.CLAIMED } : w))
     );
+
+    try {
+      await insertSupportRecord(newSupport);
+      await updateWishStatusRecord(wishId, WISH_STATUS.CLAIMED);
+    } catch (err) {
+      console.warn('Destek SQLite kaydı başarısız:', err);
+    }
     return newSupport;
   };
 
-  const approveSupport = (supportId) => {
+  const approveSupport = async (supportId) => {
     setSupports((prev) =>
       prev.map((s) => (s.id === supportId ? { ...s, status: 'approved' } : s))
     );
+    try {
+      await updateSupportStatusRecord(supportId, 'approved');
+    } catch (err) {
+      console.warn('Destek onay güncellemesi başarısız:', err);
+    }
   };
 
-  const markWishFulfilled = (wishId, thankYouNote = '') => {
+  const markWishFulfilled = async (wishId, thankYouNote = '') => {
+    const finalNote =
+      thankYouNote.trim() || 'Desteğiniz sayesinde bir çocuğun hayali gerçek oldu!';
+
     setWishes((prev) =>
       prev.map((w) =>
         w.id === wishId
-          ? {
-              ...w,
-              status: WISH_STATUS.FULFILLED,
-              thankYouNote:
-                thankYouNote.trim() || 'Desteğiniz sayesinde bir çocuğun hayali gerçek oldu!',
-            }
+          ? { ...w, status: WISH_STATUS.FULFILLED, thankYouNote: finalNote }
           : w
       )
     );
     setSupports((prev) =>
       prev.map((s) => (s.wishId === wishId ? { ...s, status: 'completed' } : s))
     );
+
+    try {
+      await fulfillWishRecord(wishId, finalNote);
+    } catch (err) {
+      console.warn('Hayal gerçekleşti güncellemesi başarısız:', err);
+    }
   };
 
   return (
@@ -89,6 +170,7 @@ export function WishProvider({ children }) {
       value={{
         wishes,
         supports,
+        dbReady,
         addWish,
         approveWish,
         rejectWish,

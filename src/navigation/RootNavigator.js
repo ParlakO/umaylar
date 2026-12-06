@@ -1,5 +1,6 @@
-// W3 (Routing) & W4 (React Navigation) - Rol bazlı Stack ve Bottom Tab navigasyonu
+// W3 (Routing) & W4 (React Navigation) & W7 (Session/DB Loading) - Rol bazlı navigasyon
 import React from 'react';
+import { View, ActivityIndicator, Text, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -7,6 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { ROLES } from '../constants/options';
 import { useAuth } from '../context/AuthContext';
+import { useWishes } from '../context/WishContext';
 
 import LoginScreen from '../screens/auth/LoginScreen';
 import ProfileScreen from '../screens/common/ProfileScreen';
@@ -120,7 +122,17 @@ function AdminTabs() {
 }
 
 export default function RootNavigator() {
-  const { user } = useAuth();
+  const { user, authLoading } = useAuth();
+  const { dbReady } = useWishes();
+
+  if (authLoading || !dbReady) {
+    return (
+      <View style={styles.splash}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
+        <Text style={styles.splashText}>Umaylar hazırlanıyor...</Text>
+      </View>
+    );
+  }
 
   return (
     <NavigationContainer>
@@ -138,3 +150,18 @@ export default function RootNavigator() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  splash: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  splashText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: COLORS.textSecondary,
+  },
+});
