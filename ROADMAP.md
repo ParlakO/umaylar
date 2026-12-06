@@ -27,9 +27,9 @@ Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasın�
 
 ## Faz 3 — Yerel Veritabanı ve Oturum (`feat/local-database`)
 *İlgili haftalar: W7*
-- [ ] Gün 9: `expo-sqlite` kurulumu, `users`, `wishes`, `supports` tabloları ve birkaç örnek veri
-- [ ] Gün 10: Ekleme, onaylama, destek olma ve güncelleme işlemlerini SQLite'a bağla
-- [ ] Gün 11: `AsyncStorage` ile giriş yapan kullanıcıyı hatırla, uygulama kapanıp açılınca veriler kaybolmasın
+- [x] Gün 9: `expo-sqlite` kurulumu, `users`, `wishes`, `supports` tabloları ve birkaç örnek veri
+- [x] Gün 10: Ekleme, onaylama, destek olma ve güncelleme işlemlerini SQLite'a bağla
+- [x] Gün 11: `AsyncStorage` ile giriş yapan kullanıcıyı hatırla, uygulama kapanıp açılınca veriler kaybolmasın
 
 ## Faz 4 — API Bağlantısı ve Hata Yönetimi (`feat/api-error-handling`)
 *İlgili haftalar: W8*
