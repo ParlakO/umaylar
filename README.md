@@ -55,6 +55,17 @@ MADproject/
     └── utils/        # Form kontrolleri ve küçük yardımcılar
 ```
 
+## Geliştirme Geçmişi (Timeline)
+
+Her aşamada yapılan işler, ilgili ders haftaları ve push tarihleri aşağıda düzenli olarak güncelleniyor:
+
+| Tarih | Faz / Branch | İlgili Hafta | Yapılanlar |
+| :--- | :--- | :--- | :--- |
+| 04.12.2026 | Faz 0 (`main`) | Planlama & Git | Proje fikri, 3 rol akışı, klasör mimarisi, `README.md`, `ROADMAP.md` ve `.gitignore` oluşturuldu. |
+| 04.12.2026 | Faz 1 (`feat/setup-navigation`) | W2, W3, W4 | Expo (Blank JS) kurulumu, tema sabitleri, doğrulama yardımcıları, ortak bileşenler (`AppButton`, `AppInput`, `Badge`, `WishCard`), 3 rollü giriş ekranı ve rol bazlı Stack/Tab navigasyonu kuruldu. |
+| 04.12.2026 | Faz 2 (`feat/core-ui-state`) | W3, W6 | Gönüllü (filtreli hayal akışı, detay & destek formu, desteklerim), Kurum Yetkilisi (kurum hayalleri, yeni hayal ekleme, destek onaylama & gerçekleşti yapma) ve Admin (moderasyon & özet istatistik) ekranları tamamlandı. |
+| 06.12.2026 | Faz 3 (`feat/local-database`) | W7 | `expo-sqlite` ile `users`, `wishes`, `supports` tabloları ve CRUD sorguları yazıldı; `WishContext` SQLite'a, `AuthContext` ise kalıcı oturum için `AsyncStorage`'a bağlandı. |
+
 ## Çalışma Planı
 
 Projeyi tek seferde yazıp bırakmak yerine aşamalara böldüm. Günlük ilerleme ve commit planı [ROADMAP.md](./ROADMAP.md) dosyasında yer alıyor.
