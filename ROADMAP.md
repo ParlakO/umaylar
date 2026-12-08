@@ -33,8 +33,8 @@ Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasın�
 
 ## Faz 4 — API Bağlantısı ve Hata Yönetimi (`feat/api-error-handling`)
 *İlgili haftalar: W8*
-- [ ] Gün 12: Ücretsiz bir açık API ile şehir/konum bilgisini çek, yüklenme (`ActivityIndicator`) ekle
-- [ ] Gün 13: Boş liste, hatalı form girişi ve internet yok durumları için anlaşılır uyarılar ekle
+- [x] Gün 12: Ücretsiz bir açık API ile şehir/konum bilgisini çek, yüklenme (`ActivityIndicator`) ekle
+- [x] Gün 13: Boş liste, hatalı form girişi ve internet yok durumları için anlaşılır uyarılar ekle
 
 ## Faz 5 — Kamera, Bildirim, Harita ve Ekstralar (`feat/device-features`)
 *İlgili haftalar: W9 + Bonuslar*

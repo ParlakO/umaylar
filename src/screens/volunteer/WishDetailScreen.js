@@ -1,14 +1,25 @@
-// W3 (Forms, Validation, Conditional Rendering) & W6 (ScrollView, Alert)
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Alert } from 'react-native';
+// W3 (Forms, Validation, Conditional Rendering), W6 (ScrollView, Alert), W8 (API, ActivityIndicator, Error Handling)
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 import { STATUS_META, WISH_STATUS } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
-import { validateSupportForm } from '../../utils/validators';
+import { validateSupportFormFields } from '../../utils/validators';
+import { fetchCityInfo } from '../../services/locationApi';
 import Badge from '../../components/Badge';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
+import EmptyState from '../../components/EmptyState';
+import StatusBanner from '../../components/StatusBanner';
 
 export default function WishDetailScreen({ route, navigation }) {
   const { wishId } = route.params;
@@ -17,13 +28,47 @@ export default function WishDetailScreen({ route, navigation }) {
 
   const [message, setMessage] = useState('');
   const [contactNote, setContactNote] = useState(user?.email || '');
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  const [cityInfo, setCityInfo] = useState(null);
+  const [cityLoading, setCityLoading] = useState(false);
+  const [cityError, setCityError] = useState(null);
 
   const wish = wishes.find((w) => w.id === wishId);
+
+  const loadCityInfo = useCallback(async () => {
+    if (!wish?.city) {
+      return;
+    }
+    setCityLoading(true);
+    setCityError(null);
+    try {
+      const info = await fetchCityInfo(wish.city);
+      setCityInfo(info);
+    } catch (err) {
+      setCityError({
+        message: err.message || 'Konum bilgisi alınamadı.',
+        isOffline: Boolean(err.isOffline),
+      });
+    } finally {
+      setCityLoading(false);
+    }
+  }, [wish?.city]);
+
+  useEffect(() => {
+    loadCityInfo();
+  }, [loadCityInfo]);
 
   if (!wish) {
     return (
       <View style={styles.center}>
-        <Text style={styles.notFound}>Hayal kaydı bulunamadı.</Text>
+        <EmptyState
+          icon="alert-circle-outline"
+          title="Hayal kaydı bulunamadı"
+          subtitle="Bu kayıt silinmiş veya artık yayında değil olabilir."
+          actionLabel="Geri Dön"
+          onAction={() => navigation.goBack()}
+        />
       </View>
     );
   }
@@ -31,13 +76,25 @@ export default function WishDetailScreen({ route, navigation }) {
   const statusInfo = STATUS_META[wish.status] || STATUS_META.open;
   const isOpen = wish.status === WISH_STATUS.OPEN;
 
+  const clearFieldError = (field) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
   const handleSubmitSupport = () => {
-    const error = validateSupportForm({ message, contactNote });
-    if (error) {
-      Alert.alert('Eksik Bilgi', error);
+    const errors = validateSupportFormFields({ message, contactNote });
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      Alert.alert('Eksik Bilgi', 'Lütfen işaretli alanları doldurun.');
       return;
     }
 
+    setFieldErrors({});
     pledgeSupport({
       wishId: wish.id,
       volunteer: user,
@@ -53,7 +110,11 @@ export default function WishDetailScreen({ route, navigation }) {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={styles.card}>
         <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
         <Text style={styles.title}>{wish.title}</Text>
@@ -70,6 +131,46 @@ export default function WishDetailScreen({ route, navigation }) {
             Destek: {wish.supportType === 'material' ? 'Maddi Destek' : 'Manevi Destek'}
           </Text>
         </View>
+      </View>
+
+      {/* W8: Açık API'den canlı şehir/konum bilgisi */}
+      <View style={styles.locationCard}>
+        <View style={styles.locationHeader}>
+          <Ionicons name="map-outline" size={18} color={COLORS.primary} />
+          <Text style={styles.locationTitle}>Şehir ve Konum Özeti</Text>
+        </View>
+
+        {cityLoading ? (
+          <View style={styles.loadingRow}>
+            <ActivityIndicator size="small" color={COLORS.primary} />
+            <Text style={styles.loadingText}>{wish.city} konum bilgileri alınıyor...</Text>
+          </View>
+        ) : cityError ? (
+          <StatusBanner
+            variant={cityError.isOffline ? 'offline' : 'error'}
+            title={cityError.isOffline ? 'Çevrimdışı Mod' : 'Konum Bilgisi Alınamadı'}
+            message={cityError.message}
+            onRetry={loadCityInfo}
+            style={{ marginBottom: 0, marginTop: 6 }}
+          />
+        ) : cityInfo ? (
+          <View style={styles.locationDetails}>
+            <Text style={styles.locationText}>
+              Konum: {cityInfo.name}
+              {cityInfo.admin1 && cityInfo.admin1 !== cityInfo.name ? `, ${cityInfo.admin1}` : ''} ({cityInfo.country})
+            </Text>
+            <Text style={styles.locationSubtext}>
+              Koordinat: {cityInfo.latitude.toFixed(3)}°K, {cityInfo.longitude.toFixed(3)}°D
+              {cityInfo.population
+                ? ` • Nüfus: ~${cityInfo.population.toLocaleString('tr-TR')}`
+                : ''}
+            </Text>
+          </View>
+        ) : (
+          <Text style={styles.loadingText}>
+            {wish.city} için ek konum detayı bulunamadı.
+          </Text>
+        )}
       </View>
 
       {wish.thankYouNote ? (
@@ -89,16 +190,24 @@ export default function WishDetailScreen({ route, navigation }) {
           <AppInput
             label="Destek Notunuz"
             value={message}
-            onChangeText={setMessage}
+            onChangeText={(val) => {
+              setMessage(val);
+              clearFieldError('message');
+            }}
             placeholder="Örn: Bisikleti ve kaskı hafta sonu kuruma ulaştırabilirim."
             multiline
+            error={fieldErrors.message}
           />
 
           <AppInput
             label="İletişim Bilginiz (E-posta veya Telefon)"
             value={contactNote}
-            onChangeText={setContactNote}
+            onChangeText={(val) => {
+              setContactNote(val);
+              clearFieldError('contactNote');
+            }}
             placeholder="Örn: gonullu@ornek.com"
+            error={fieldErrors.contactNote}
           />
 
           <AppButton title="Destek Teklifi Gönder" onPress={handleSubmitSupport} />
@@ -131,10 +240,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: COLORS.background,
   },
-  notFound: {
-    fontSize: 16,
-    color: COLORS.textSecondary,
-  },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
@@ -164,6 +269,47 @@ const styles = StyleSheet.create({
   },
   metaItem: {
     fontSize: 14,
+    color: COLORS.textSecondary,
+  },
+  locationCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    marginBottom: SPACING.md,
+  },
+  locationHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 6,
+  },
+  locationTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  loadingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 4,
+  },
+  loadingText: {
+    fontSize: 13,
+    color: COLORS.textSecondary,
+  },
+  locationDetails: {
+    gap: 4,
+  },
+  locationText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.text,
+  },
+  locationSubtext: {
+    fontSize: 13,
     color: COLORS.textSecondary,
   },
   thankYouBox: {

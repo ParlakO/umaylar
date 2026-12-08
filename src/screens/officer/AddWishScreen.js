@@ -1,12 +1,23 @@
-// W3 (Controlled Forms & Validation) & W6 (ScrollView, TextInput, TouchableOpacity)
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+// W3 (Controlled Forms & Validation), W6 (ScrollView, TextInput), W8 (API, ActivityIndicator, Error/Offline Handling)
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
-import { validateWishForm } from '../../utils/validators';
+import { validateWishFormFields } from '../../utils/validators';
+import { fetchTurkishCities } from '../../services/locationApi';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
+import StatusBanner from '../../components/StatusBanner';
 
 export default function AddWishScreen({ navigation }) {
   const { user } = useAuth();
@@ -19,14 +30,65 @@ export default function AddWishScreen({ navigation }) {
   const [city, setCity] = useState(user?.city || '');
   const [dreamType, setDreamType] = useState('item');
   const [supportType, setSupportType] = useState('material');
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  // W8: Açık API üzerinden şehir listesi, yüklenme ve hata/çevrimdışı durumları
+  const [cities, setCities] = useState([]);
+  const [citiesLoading, setCitiesLoading] = useState(true);
+  const [citiesError, setCitiesError] = useState(null);
+
+  const loadCities = useCallback(async () => {
+    setCitiesLoading(true);
+    setCitiesError(null);
+    try {
+      const list = await fetchTurkishCities();
+      setCities(list);
+    } catch (err) {
+      setCitiesError({
+        message: err.message || 'Şehir listesi yüklenemedi.',
+        isOffline: Boolean(err.isOffline),
+      });
+    } finally {
+      setCitiesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCities();
+  }, [loadCities]);
+
+  const filteredCities = useMemo(() => {
+    const q = city.trim().toLocaleLowerCase('tr');
+    if (!q) {
+      return cities.slice(0, 12);
+    }
+    return cities
+      .filter((item) => item.name.toLocaleLowerCase('tr').includes(q))
+      .slice(0, 12);
+  }, [cities, city]);
+
+  const clearFieldError = (field) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
 
   const handleSave = () => {
-    const error = validateWishForm({ title, description, childAlias, childAge, city });
-    if (error) {
-      Alert.alert('Eksik veya Hatalı Bilgi', error);
+    const errors = validateWishFormFields({ title, description, childAlias, childAge, city });
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      Alert.alert(
+        'Eksik veya Hatalı Bilgi',
+        'Lütfen kırmızıyla işaretlenen alanları kontrol edin.'
+      );
       return;
     }
 
+    setFieldErrors({});
     addWish({
       title,
       description,
@@ -51,7 +113,11 @@ export default function AddWishScreen({ navigation }) {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={styles.privacyBanner}>
         <Text style={styles.privacyText}>
           Gizlilik Hatırlatması: Çocuğun tam adını yazmayın; yalnızca baş harf veya takma ad kullanın.
@@ -61,42 +127,116 @@ export default function AddWishScreen({ navigation }) {
       <AppInput
         label="Hayal Başlığı"
         value={title}
-        onChangeText={setTitle}
+        onChangeText={(val) => {
+          setTitle(val);
+          clearFieldError('title');
+        }}
         placeholder="Örn: Tiyatro Oyunu İzlemek"
+        error={fieldErrors.title}
       />
 
       <AppInput
         label="Hayal Açıklaması"
         value={description}
-        onChangeText={setDescription}
+        onChangeText={(val) => {
+          setDescription(val);
+          clearFieldError('description');
+        }}
         placeholder="Çocuğun hayalini kısa ve anlaşılır şekilde anlatın..."
         multiline
+        error={fieldErrors.description}
       />
 
       <View style={styles.row}>
         <AppInput
           label="Baş Harf / Takma Ad"
           value={childAlias}
-          onChangeText={setChildAlias}
+          onChangeText={(val) => {
+            setChildAlias(val);
+            clearFieldError('childAlias');
+          }}
           placeholder="Örn: A."
+          error={fieldErrors.childAlias}
           style={{ flex: 1, marginRight: 8 }}
         />
         <AppInput
           label="Yaş"
           value={childAge}
-          onChangeText={setChildAge}
+          onChangeText={(val) => {
+            setChildAge(val);
+            clearFieldError('childAge');
+          }}
           placeholder="Örn: 8"
           keyboardType="numeric"
-          style={{ width: 100 }}
+          error={fieldErrors.childAge}
+          style={{ width: 110 }}
         />
       </View>
 
       <AppInput
         label="Şehir"
         value={city}
-        onChangeText={setCity}
+        onChangeText={(val) => {
+          setCity(val);
+          clearFieldError('city');
+        }}
         placeholder="Örn: Ankara"
+        error={fieldErrors.city}
+        helperText="Aşağıdaki listeden seçebilir veya şehir adını yazabilirsiniz."
+        style={{ marginBottom: SPACING.sm }}
       />
+
+      <View style={styles.cityApiBox}>
+        <View style={styles.cityApiHeader}>
+          <View style={styles.cityApiTitleRow}>
+            <Ionicons name="location-outline" size={16} color={COLORS.primary} />
+            <Text style={styles.cityApiTitle}>Şehir Önerileri (Canlı API)</Text>
+          </View>
+          {citiesLoading ? (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          ) : null}
+        </View>
+
+        {citiesLoading ? (
+          <Text style={styles.loadingText}>Türkiye şehir listesi yükleniyor...</Text>
+        ) : citiesError ? (
+          <StatusBanner
+            variant={citiesError.isOffline ? 'offline' : 'error'}
+            title={citiesError.isOffline ? 'İnternet Bağlantısı Yok' : 'Şehir Listesi Alınamadı'}
+            message={`${citiesError.message} Şehir adını yukarıya manuel olarak yazmaya devam edebilirsiniz.`}
+            onRetry={loadCities}
+            style={{ marginBottom: 0, marginTop: 4 }}
+          />
+        ) : filteredCities.length > 0 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.cityChips}
+          >
+            {filteredCities.map((item) => {
+              const selected = city.trim().toLocaleLowerCase('tr') === item.name.toLocaleLowerCase('tr');
+              return (
+                <TouchableOpacity
+                  key={item.id}
+                  onPress={() => {
+                    setCity(item.name);
+                    clearFieldError('city');
+                  }}
+                  style={[styles.cityChip, selected && styles.cityChipActive]}
+                >
+                  <Text style={[styles.cityChipText, selected && styles.cityChipTextActive]}>
+                    {item.name}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        ) : (
+          <Text style={styles.loadingText}>
+            Aramanızla eşleşen şehir bulunamadı. Farklı bir yazım deneyebilirsiniz.
+          </Text>
+        )}
+      </View>
 
       <Text style={styles.selectorLabel}>Hayal Türü</Text>
       <View style={styles.selectorRow}>
@@ -162,6 +302,58 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+  },
+  cityApiBox: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: SPACING.sm + 2,
+    marginBottom: SPACING.md,
+  },
+  cityApiHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  cityApiTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  cityApiTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  loadingText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+  },
+  cityChips: {
+    gap: 8,
+    paddingVertical: 2,
+  },
+  cityChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  cityChipActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  cityChipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: COLORS.text,
+  },
+  cityChipTextActive: {
+    color: COLORS.white,
   },
   selectorLabel: {
     fontSize: 14,
