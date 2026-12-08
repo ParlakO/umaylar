@@ -1,5 +1,5 @@
 // W3 (Context API, useEffect) & W7 (expo-sqlite) - Kalıcı veritabanı destekli state yönetimi
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { INITIAL_SUPPORTS, INITIAL_WISHES } from '../data/mockData';
 import { WISH_STATUS } from '../constants/options';
 import {
@@ -19,35 +19,29 @@ export function WishProvider({ children }) {
   const [wishes, setWishes] = useState(INITIAL_WISHES);
   const [supports, setSupports] = useState(INITIAL_SUPPORTS);
   const [dbReady, setDbReady] = useState(false);
+  const [dbError, setDbError] = useState(null);
+
+  const reloadData = useCallback(async () => {
+    try {
+      setDbError(null);
+      await initDatabase();
+      const [storedWishes, storedSupports] = await Promise.all([
+        fetchAllWishes(),
+        fetchAllSupports(),
+      ]);
+      setWishes(storedWishes);
+      setSupports(storedSupports);
+    } catch (err) {
+      console.warn('SQLite başlatma hatası, varsayılan veriler kullanılıyor:', err);
+      setDbError('Yerel veritabanı okunamadı; geçici örnek veriler gösteriliyor.');
+    } finally {
+      setDbReady(true);
+    }
+  }, []);
 
   useEffect(() => {
-    let mounted = true;
-
-    async function bootstrapDatabase() {
-      try {
-        await initDatabase();
-        const [storedWishes, storedSupports] = await Promise.all([
-          fetchAllWishes(),
-          fetchAllSupports(),
-        ]);
-        if (mounted) {
-          setWishes(storedWishes);
-          setSupports(storedSupports);
-        }
-      } catch (err) {
-        console.warn('SQLite başlatma hatası, varsayılan veriler kullanılıyor:', err);
-      } finally {
-        if (mounted) {
-          setDbReady(true);
-        }
-      }
-    }
-
-    bootstrapDatabase();
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    reloadData();
+  }, [reloadData]);
 
   const addWish = async ({
     title,
@@ -171,6 +165,8 @@ export function WishProvider({ children }) {
         wishes,
         supports,
         dbReady,
+        dbError,
+        reloadData,
         addWish,
         approveWish,
         rejectWish,

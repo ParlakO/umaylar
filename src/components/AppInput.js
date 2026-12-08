@@ -1,4 +1,4 @@
-// W3 (Forms) & W6 (TextInput) - Etiketli metin girişi bileşeni
+// W3 (Forms) & W6 (TextInput) & W8 (Inline Validation) - Etiketli metin girişi bileşeni
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { COLORS, RADIUS, SPACING } from '../constants/theme';
@@ -10,6 +10,8 @@ export default function AppInput({
   placeholder,
   multiline = false,
   keyboardType = 'default',
+  error,
+  helperText,
   style,
 }) {
   return (
@@ -22,8 +24,17 @@ export default function AppInput({
         placeholderTextColor={COLORS.textSecondary}
         multiline={multiline}
         keyboardType={keyboardType}
-        style={[styles.input, multiline && styles.multiline]}
+        style={[
+          styles.input,
+          multiline && styles.multiline,
+          error ? styles.inputError : null,
+        ]}
       />
+      {error ? (
+        <Text style={styles.errorText}>{error}</Text>
+      ) : helperText ? (
+        <Text style={styles.helperText}>{helperText}</Text>
+      ) : null}
     </View>
   );
 }
@@ -48,8 +59,23 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: COLORS.text,
   },
+  inputError: {
+    borderColor: COLORS.danger,
+    backgroundColor: '#FFF8F8',
+  },
   multiline: {
     minHeight: 92,
     textAlignVertical: 'top',
+  },
+  errorText: {
+    fontSize: 12,
+    color: COLORS.danger,
+    marginTop: 4,
+    fontWeight: '500',
+  },
+  helperText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    marginTop: 4,
   },
 });

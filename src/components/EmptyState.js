@@ -1,19 +1,26 @@
-// W3 (Conditional Rendering) & W6 (View/Text) - Boş liste ekranı
+// W3 (Conditional Rendering) & W6 (View/Text) & W8 (Empty/Action State) - Boş liste ekranı
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SPACING } from '../constants/theme';
+import { COLORS, RADIUS, SPACING } from '../constants/theme';
 
 export default function EmptyState({
   icon = 'sparkles-outline',
   title = 'Henüz kayıt yok',
   subtitle = 'Filtreleri değiştirerek tekrar deneyebilirsiniz.',
+  actionLabel,
+  onAction,
 }) {
   return (
     <View style={styles.container}>
       <Ionicons name={icon} size={44} color={COLORS.textSecondary} />
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
+      {actionLabel && onAction ? (
+        <TouchableOpacity style={styles.actionBtn} onPress={onAction} activeOpacity={0.8}>
+          <Text style={styles.actionText}>{actionLabel}</Text>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 }
@@ -38,5 +45,17 @@ const styles = StyleSheet.create({
     marginTop: 4,
     textAlign: 'center',
     lineHeight: 20,
+  },
+  actionBtn: {
+    marginTop: SPACING.md,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.primaryLight,
+  },
+  actionText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.primary,
   },
 });

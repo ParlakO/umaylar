@@ -65,6 +65,7 @@ Her aşamada yapılan işler, ilgili ders haftaları ve push tarihleri aşağıd
 | 04.12.2026 | Faz 1 (`feat/setup-navigation`) | W2, W3, W4 | Expo (Blank JS) kurulumu, tema sabitleri, doğrulama yardımcıları, ortak bileşenler (`AppButton`, `AppInput`, `Badge`, `WishCard`), 3 rollü giriş ekranı ve rol bazlı Stack/Tab navigasyonu kuruldu. |
 | 04.12.2026 | Faz 2 (`feat/core-ui-state`) | W3, W6 | Gönüllü (filtreli hayal akışı, detay & destek formu, desteklerim), Kurum Yetkilisi (kurum hayalleri, yeni hayal ekleme, destek onaylama & gerçekleşti yapma) ve Admin (moderasyon & özet istatistik) ekranları tamamlandı. |
 | 06.12.2026 | Faz 3 (`feat/local-database`) | W7 | `expo-sqlite` ile `users`, `wishes`, `supports` tabloları ve CRUD sorguları yazıldı; `WishContext` SQLite'a, `AuthContext` ise kalıcı oturum için `AsyncStorage`'a bağlandı. |
+| 08.12.2026 | Faz 4 (`feat/api-error-handling`) | W8 | TurkiyeAPI ve Open-Meteo Geocoding açık API servisi (`locationApi.js`) eklendi; `ActivityIndicator`, çevrimdışı/hata bildirimleri (`StatusBanner`), satır içi form doğrulama ve filtre sıfırlamalı boş durum ekranları bağlandı. |
 
 ## Çalışma Planı
 
