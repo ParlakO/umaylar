@@ -38,10 +38,10 @@ Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasın�
 
 ## Faz 5 — Kamera, Bildirim, Harita ve Ekstralar (`feat/device-features`)
 *İlgili haftalar: W9 + Bonuslar*
-- [ ] Gün 14: `expo-camera` ile yetkilinin hayal veya teşekkür fotoğrafı ekleyebilmesi
-- [ ] Gün 15: `expo-notifications` ile destek onayı ve hayal gerçekleşme bildirimi
-- [ ] Gün 16: WebView + Leaflet kullanarak şehir bazlı basit hayal haritası
-- [ ] Gün 17: *(Bonus)* TR/EN dil seçeneği ve okunabilirlik/erişilebilirlik düzenlemeleri
+- [x] Gün 14: `expo-camera` ile yetkilinin hayal veya teşekkür fotoğrafı ekleyebilmesi
+- [x] Gün 15: `expo-notifications` ile destek onayı ve hayal gerçekleşme bildirimi
+- [x] Gün 16: WebView + Leaflet kullanarak şehir bazlı basit hayal haritası
+- [x] Gün 17: *(Bonus)* TR/EN dil seçeneği ve okunabilirlik/erişilebilirlik düzenlemeleri
 
 ## Faz 6 — Test, Son Dokunuşlar ve Teslim (`chore/polish-and-docs`)
 *Konu: Stabilite, test, rapor ve sunum*

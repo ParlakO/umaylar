@@ -8,6 +8,8 @@ export default function AppButton({
   onPress,
   variant = 'primary',
   disabled = false,
+  accessibilityLabel,
+  accessibilityHint,
   style,
 }) {
   const isSecondary = variant === 'secondary';
@@ -19,6 +21,10 @@ export default function AppButton({
       activeOpacity={0.8}
       disabled={disabled}
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel || title}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled }}
       style={[
         styles.button,
         isSecondary && styles.secondary,

@@ -6,34 +6,36 @@ import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 import { ROLES } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
 
-const ROLE_CARDS = [
-  {
-    role: ROLES.VOLUNTEER,
-    title: 'Gönüllü Girişi',
-    desc: 'Onaylı hayalleri incele, maddi veya manevi destek ol.',
-    icon: 'heart-outline',
-  },
-  {
-    role: ROLES.OFFICER,
-    title: 'Kurum Yetkilisi Girişi',
-    desc: 'Kurumun adına hayal ekle, gönüllü desteklerini yönet.',
-    icon: 'home-outline',
-  },
-  {
-    role: ROLES.ADMIN,
-    title: 'Admin Girişi',
-    desc: 'Yeni hayalleri gizlilik ve güvenlik açısından onayla.',
-    icon: 'shield-checkmark-outline',
-  },
-];
-
 export default function LoginScreen() {
   const { loginAsRole } = useAuth();
+  const { language, toggleLanguage, t } = useLanguage();
   const [selectedRole, setSelectedRole] = useState(ROLES.VOLUNTEER);
   const [customName, setCustomName] = useState('');
+
+  const ROLE_CARDS = [
+    {
+      role: ROLES.VOLUNTEER,
+      title: t('volunteerLogin'),
+      desc: t('volunteerDesc'),
+      icon: 'heart-outline',
+    },
+    {
+      role: ROLES.OFFICER,
+      title: t('officerLogin'),
+      desc: t('officerDesc'),
+      icon: 'home-outline',
+    },
+    {
+      role: ROLES.ADMIN,
+      title: t('adminLogin'),
+      desc: t('adminDesc'),
+      icon: 'shield-checkmark-outline',
+    },
+  ];
 
   const handleContinue = () => {
     loginAsRole(selectedRole, customName);
@@ -42,17 +44,25 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+        <TouchableOpacity
+          onPress={toggleLanguage}
+          accessibilityRole="button"
+          accessibilityLabel="Dil değiştir"
+          style={styles.langPill}
+        >
+          <Ionicons name="globe-outline" size={15} color={COLORS.primary} />
+          <Text style={styles.langPillText}>{language === 'tr' ? 'TR / EN' : 'EN / TR'}</Text>
+        </TouchableOpacity>
+
         <View style={styles.header}>
           <View style={styles.logoCircle}>
             <Ionicons name="sparkles" size={32} color={COLORS.white} />
           </View>
           <Text style={styles.brand}>Umaylar</Text>
-          <Text style={styles.subtitle}>
-            Çocukların hayallerini güvenli biçimde gönüllülerle buluşturun.
-          </Text>
+          <Text style={styles.subtitle}>{t('brandSubtitle')}</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>Giriş Rolünü Seçin</Text>
+        <Text style={styles.sectionTitle}>{t('selectRole')}</Text>
 
         {ROLE_CARDS.map((item) => {
           const active = selectedRole === item.role;
@@ -61,6 +71,9 @@ export default function LoginScreen() {
               key={item.role}
               activeOpacity={0.85}
               onPress={() => setSelectedRole(item.role)}
+              accessibilityRole="radio"
+              accessibilityLabel={item.title}
+              accessibilityState={{ selected: active }}
               style={[styles.roleCard, active && styles.roleCardActive]}
             >
               <View style={[styles.iconBox, active && styles.iconBoxActive]}>
@@ -79,18 +92,16 @@ export default function LoginScreen() {
         })}
 
         <AppInput
-          label="Adınız (İsteğe bağlı)"
+          label={t('optionalName')}
           value={customName}
           onChangeText={setCustomName}
-          placeholder="Boş bırakırsanız demo hesap adıyla girersiniz"
+          placeholder={t('optionalNamePlaceholder')}
           style={{ marginTop: SPACING.sm }}
         />
 
-        <AppButton title="Uygulamaya Gir" onPress={handleContinue} />
+        <AppButton title={t('enterApp')} onPress={handleContinue} />
 
-        <Text style={styles.privacyNote}>
-          Not: Çocukların gerçek ad-soyad ve yüz fotoğrafları platformda paylaşılmaz.
-        </Text>
+        <Text style={styles.privacyNote}>{t('privacyNote')}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -104,6 +115,21 @@ const styles = StyleSheet.create({
   container: {
     padding: SPACING.lg,
     paddingBottom: SPACING.xl,
+  },
+  langPill: {
+    alignSelf: 'flex-end',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.primaryLight,
+  },
+  langPillText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.primary,
   },
   header: {
     alignItems: 'center',
