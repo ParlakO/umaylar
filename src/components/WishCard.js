@@ -1,6 +1,6 @@
 // W3 (Components & Props) & W6 (TouchableOpacity, View, Text) - Hayal kartı
 import React from 'react';
-import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
+import { TouchableOpacity, View, Text, Image, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../constants/theme';
 import { STATUS_META } from '../constants/options';
@@ -12,7 +12,16 @@ export default function WishCard({ wish, onPress }) {
   const supportLabel = wish.supportType === 'material' ? 'Maddi Destek' : 'Manevi Destek';
 
   return (
-    <TouchableOpacity activeOpacity={0.85} onPress={onPress} style={styles.card}>
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${wish.title}, ${wish.city}, ${statusInfo.label}`}
+      style={styles.card}
+    >
+      {wish.photoUri ? (
+        <Image source={{ uri: wish.photoUri }} style={styles.photo} resizeMode="cover" />
+      ) : null}
       <View style={styles.topRow}>
         <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
         <Text style={styles.cityText}>
@@ -46,6 +55,13 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
+  },
+  photo: {
+    width: '100%',
+    height: 140,
+    borderRadius: RADIUS.md,
+    marginBottom: SPACING.sm,
+    backgroundColor: COLORS.border,
   },
   topRow: {
     flexDirection: 'row',

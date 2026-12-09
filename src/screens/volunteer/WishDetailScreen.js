@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
+  Image,
   ScrollView,
   ActivityIndicator,
   StyleSheet,
@@ -116,6 +117,9 @@ export default function WishDetailScreen({ route, navigation }) {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.card}>
+        {wish.photoUri ? (
+          <Image source={{ uri: wish.photoUri }} style={styles.wishPhoto} resizeMode="cover" />
+        ) : null}
         <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
         <Text style={styles.title}>{wish.title}</Text>
         <Text style={styles.description}>{wish.description}</Text>
@@ -247,6 +251,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     marginBottom: SPACING.md,
+  },
+  wishPhoto: {
+    width: '100%',
+    height: 180,
+    borderRadius: RADIUS.md,
+    marginBottom: SPACING.sm,
+    backgroundColor: COLORS.border,
   },
   title: {
     fontSize: 20,

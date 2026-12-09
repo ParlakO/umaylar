@@ -1,20 +1,22 @@
-// Ortak profil ve rol değiştirme / çıkış ekranı (W3 Context + W4 Layout)
+// Ortak profil, TR/EN dil seçimi ve rol değiştirme / çıkış ekranı (W3, W4, W9 Bonus)
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 import { ROLE_LABELS } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import Badge from '../../components/Badge';
 import AppButton from '../../components/AppButton';
 
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.card}>
           <View style={styles.avatar}>
             <Ionicons name="person" size={34} color={COLORS.primary} />
@@ -23,23 +25,55 @@ export default function ProfileScreen() {
           <Badge label={ROLE_LABELS[user?.role] || user?.role} style={{ alignSelf: 'center', marginTop: 6 }} />
 
           <View style={styles.infoList}>
-            <Text style={styles.infoRow}>E-posta: {user?.email}</Text>
-            <Text style={styles.infoRow}>Şehir: {user?.city}</Text>
+            <Text style={styles.infoRow}>
+              {t('emailLabel')}: {user?.email}
+            </Text>
+            <Text style={styles.infoRow}>
+              {t('cityLabel')}: {user?.city}
+            </Text>
             {user?.institution ? (
-              <Text style={styles.infoRow}>Kurum: {user.institution}</Text>
+              <Text style={styles.infoRow}>
+                {t('institutionLabel')}: {user.institution}
+              </Text>
             ) : null}
           </View>
         </View>
 
-        <View style={styles.infoBox}>
-          <Text style={styles.infoBoxTitle}>Umaylar Güvenlik İlkesi</Text>
-          <Text style={styles.infoBoxText}>
-            Çocukların kişisel verileri ve fotoğrafları paylaşılmaz. Tüm hayaller kurum yetkilisi ve admin onayından geçer.
-          </Text>
+        {/* W9 Bonus: TR / EN Dil Seçeneği */}
+        <View style={styles.langCard}>
+          <Text style={styles.langTitle}>{t('languageTitle')}</Text>
+          <Text style={styles.langDesc}>{t('languageDesc')}</Text>
+          <View style={styles.langRow}>
+            {[
+              { code: 'tr', label: 'Türkçe (TR)' },
+              { code: 'en', label: 'English (EN)' },
+            ].map((item) => {
+              const active = language === item.code;
+              return (
+                <TouchableOpacity
+                  key={item.code}
+                  onPress={() => setLanguage(item.code)}
+                  accessibilityRole="button"
+                  accessibilityLabel={item.label}
+                  accessibilityState={{ selected: active }}
+                  style={[styles.langBtn, active && styles.langBtnActive]}
+                >
+                  <Text style={[styles.langBtnText, active && styles.langBtnTextActive]}>
+                    {item.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
 
-        <AppButton title="Rol Değiştir / Çıkış Yap" variant="outline" onPress={logout} />
-      </View>
+        <View style={styles.infoBox}>
+          <Text style={styles.infoBoxTitle}>{t('safetyTitle')}</Text>
+          <Text style={styles.infoBoxText}>{t('safetyBody')}</Text>
+        </View>
+
+        <AppButton title={t('logoutBtn')} variant="outline" onPress={logout} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -50,8 +84,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   container: {
-    flex: 1,
     padding: SPACING.lg,
+    paddingBottom: SPACING.xl,
   },
   card: {
     backgroundColor: COLORS.surface,
@@ -87,6 +121,50 @@ const styles = StyleSheet.create({
   infoRow: {
     fontSize: 14,
     color: COLORS.textSecondary,
+  },
+  langCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    marginBottom: SPACING.md,
+  },
+  langTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.text,
+    marginBottom: 4,
+  },
+  langDesc: {
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.sm,
+  },
+  langRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  langBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    backgroundColor: COLORS.background,
+  },
+  langBtnActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  langBtnText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.textSecondary,
+  },
+  langBtnTextActive: {
+    color: COLORS.white,
   },
   infoBox: {
     backgroundColor: COLORS.primaryLight,
