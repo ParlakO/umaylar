@@ -1,7 +1,12 @@
-// W3 (Context API, useEffect) & W7 (expo-sqlite) - Kalıcı veritabanı destekli state yönetimi
+// W3 (Context API, useEffect), W7 (expo-sqlite) & W9 (expo-notifications)
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { INITIAL_SUPPORTS, INITIAL_WISHES } from '../data/mockData';
 import { WISH_STATUS } from '../constants/options';
+import {
+  notifySupportApproved,
+  notifyWishFulfilled,
+  requestNotificationPermissions,
+} from '../services/notificationService';
 import {
   fetchAllSupports,
   fetchAllWishes,
@@ -41,6 +46,7 @@ export function WishProvider({ children }) {
 
   useEffect(() => {
     reloadData();
+    requestNotificationPermissions();
   }, [reloadData]);
 
   const addWish = async ({
@@ -52,6 +58,7 @@ export function WishProvider({ children }) {
     supportType,
     city,
     officer,
+    photoUri = '',
   }) => {
     const newWish = {
       id: `w-${Date.now()}`,
@@ -67,6 +74,7 @@ export function WishProvider({ children }) {
       status: WISH_STATUS.PENDING_APPROVAL,
       createdAt: new Date().toISOString().slice(0, 10),
       thankYouNote: '',
+      photoUri: photoUri || '',
     };
 
     setWishes((prev) => [newWish, ...prev]);
@@ -127,6 +135,9 @@ export function WishProvider({ children }) {
   };
 
   const approveSupport = async (supportId) => {
+    const targetSupport = supports.find((s) => s.id === supportId);
+    const targetWish = wishes.find((w) => w.id === targetSupport?.wishId);
+
     setSupports((prev) =>
       prev.map((s) => (s.id === supportId ? { ...s, status: 'approved' } : s))
     );
@@ -135,16 +146,26 @@ export function WishProvider({ children }) {
     } catch (err) {
       console.warn('Destek onay güncellemesi başarısız:', err);
     }
+
+    if (targetWish?.title) {
+      notifySupportApproved(targetWish.title);
+    }
   };
 
-  const markWishFulfilled = async (wishId, thankYouNote = '') => {
+  const markWishFulfilled = async (wishId, thankYouNote = '', thankYouPhotoUri = '') => {
+    const targetWish = wishes.find((w) => w.id === wishId);
     const finalNote =
       thankYouNote.trim() || 'Desteğiniz sayesinde bir çocuğun hayali gerçek oldu!';
 
     setWishes((prev) =>
       prev.map((w) =>
         w.id === wishId
-          ? { ...w, status: WISH_STATUS.FULFILLED, thankYouNote: finalNote }
+          ? {
+              ...w,
+              status: WISH_STATUS.FULFILLED,
+              thankYouNote: finalNote,
+              photoUri: thankYouPhotoUri || w.photoUri || '',
+            }
           : w
       )
     );
@@ -153,9 +174,13 @@ export function WishProvider({ children }) {
     );
 
     try {
-      await fulfillWishRecord(wishId, finalNote);
+      await fulfillWishRecord(wishId, finalNote, thankYouPhotoUri);
     } catch (err) {
       console.warn('Hayal gerçekleşti güncellemesi başarısız:', err);
+    }
+
+    if (targetWish?.title) {
+      notifyWishFulfilled(targetWish.title);
     }
   };
 
