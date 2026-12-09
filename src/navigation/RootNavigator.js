@@ -9,11 +9,13 @@ import { COLORS } from '../constants/theme';
 import { ROLES } from '../constants/options';
 import { useAuth } from '../context/AuthContext';
 import { useWishes } from '../context/WishContext';
+import { useLanguage } from '../context/LanguageContext';
 
 import LoginScreen from '../screens/auth/LoginScreen';
 import ProfileScreen from '../screens/common/ProfileScreen';
 import VolunteerFeedScreen from '../screens/volunteer/VolunteerFeedScreen';
 import WishDetailScreen from '../screens/volunteer/WishDetailScreen';
+import WishMapScreen from '../screens/volunteer/WishMapScreen';
 import MySupportsScreen from '../screens/volunteer/MySupportsScreen';
 import OfficerWishesScreen from '../screens/officer/OfficerWishesScreen';
 import AddWishScreen from '../screens/officer/AddWishScreen';
@@ -23,6 +25,7 @@ const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 function VolunteerFeedStack() {
+  const { t } = useLanguage();
   return (
     <Stack.Navigator
       screenOptions={{
@@ -33,18 +36,19 @@ function VolunteerFeedStack() {
       <Stack.Screen
         name="VolunteerFeed"
         component={VolunteerFeedScreen}
-        options={{ title: 'Umaylar — Hayaller' }}
+        options={{ title: t('feedHeader') }}
       />
       <Stack.Screen
         name="WishDetail"
         component={WishDetailScreen}
-        options={{ title: 'Hayal Detayı' }}
+        options={{ title: t('detailHeader') }}
       />
     </Stack.Navigator>
   );
 }
 
 function VolunteerTabs() {
+  const { t } = useLanguage();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -55,6 +59,7 @@ function VolunteerTabs() {
         tabBarIcon: ({ color, size }) => {
           const icons = {
             Hayaller: 'sparkles-outline',
+            Harita: 'map-outline',
             Desteklerim: 'heart-outline',
             Profil: 'person-outline',
           };
@@ -65,15 +70,29 @@ function VolunteerTabs() {
       <Tab.Screen
         name="Hayaller"
         component={VolunteerFeedStack}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, tabBarLabel: t('tabWishes') }}
       />
-      <Tab.Screen name="Desteklerim" component={MySupportsScreen} />
-      <Tab.Screen name="Profil" component={ProfileScreen} />
+      <Tab.Screen
+        name="Harita"
+        component={WishMapScreen}
+        options={{ title: t('mapHeader'), tabBarLabel: t('tabMap') }}
+      />
+      <Tab.Screen
+        name="Desteklerim"
+        component={MySupportsScreen}
+        options={{ title: t('tabSupports'), tabBarLabel: t('tabSupports') }}
+      />
+      <Tab.Screen
+        name="Profil"
+        component={ProfileScreen}
+        options={{ title: t('tabProfile'), tabBarLabel: t('tabProfile') }}
+      />
     </Tab.Navigator>
   );
 }
 
 function OfficerTabs() {
+  const { t } = useLanguage();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -91,14 +110,27 @@ function OfficerTabs() {
         },
       })}
     >
-      <Tab.Screen name="Kurum Hayalleri" component={OfficerWishesScreen} />
-      <Tab.Screen name="Hayal Ekle" component={AddWishScreen} />
-      <Tab.Screen name="Profil" component={ProfileScreen} />
+      <Tab.Screen
+        name="Kurum Hayalleri"
+        component={OfficerWishesScreen}
+        options={{ title: t('tabOfficerWishes'), tabBarLabel: t('tabOfficerWishes') }}
+      />
+      <Tab.Screen
+        name="Hayal Ekle"
+        component={AddWishScreen}
+        options={{ title: t('tabAddWish'), tabBarLabel: t('tabAddWish') }}
+      />
+      <Tab.Screen
+        name="Profil"
+        component={ProfileScreen}
+        options={{ title: t('tabProfile'), tabBarLabel: t('tabProfile') }}
+      />
     </Tab.Navigator>
   );
 }
 
 function AdminTabs() {
+  const { t } = useLanguage();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -115,8 +147,16 @@ function AdminTabs() {
         },
       })}
     >
-      <Tab.Screen name="Moderasyon" component={AdminModerationScreen} />
-      <Tab.Screen name="Profil" component={ProfileScreen} />
+      <Tab.Screen
+        name="Moderasyon"
+        component={AdminModerationScreen}
+        options={{ title: t('tabModeration'), tabBarLabel: t('tabModeration') }}
+      />
+      <Tab.Screen
+        name="Profil"
+        component={ProfileScreen}
+        options={{ title: t('tabProfile'), tabBarLabel: t('tabProfile') }}
+      />
     </Tab.Navigator>
   );
 }
