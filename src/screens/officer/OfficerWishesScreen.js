@@ -1,6 +1,6 @@
-// W3 (State, Conditional Rendering) & W6 (FlatList, TouchableOpacity, TextInput)
+// W3 (State, Conditional Rendering), W6 (FlatList, TextInput) & W9 (Kamera ile teşekkür fotoğrafı)
 import React, { useState } from 'react';
-import { View, Text, FlatList, StyleSheet, Alert } from 'react-native';
+import { View, Text, Image, FlatList, StyleSheet, Alert } from 'react-native';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 import { STATUS_META, WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
@@ -8,15 +8,19 @@ import Badge from '../../components/Badge';
 import AppButton from '../../components/AppButton';
 import AppInput from '../../components/AppInput';
 import EmptyState from '../../components/EmptyState';
+import CameraCaptureModal from '../../components/CameraCaptureModal';
 
 export default function OfficerWishesScreen() {
   const { wishes, supports, approveSupport, markWishFulfilled } = useWishes();
   const [thankYouInputs, setThankYouInputs] = useState({});
+  const [thankYouPhotos, setThankYouPhotos] = useState({});
+  const [activeCameraWishId, setActiveCameraWishId] = useState(null);
 
   const handleFulfill = (wishId) => {
     const note = thankYouInputs[wishId] || '';
-    markWishFulfilled(wishId, note);
-    Alert.alert('Güncellendi', 'Hayal gerçekleşti olarak işaretlendi.');
+    const photo = thankYouPhotos[wishId] || '';
+    markWishFulfilled(wishId, note, photo);
+    Alert.alert('Güncellendi', 'Hayal gerçekleşti olarak işaretlendi ve bildirim gönderildi.');
   };
 
   return (
@@ -77,6 +81,23 @@ export default function OfficerWishesScreen() {
                     placeholder="Gönüllüye iletilecek kısa bir teşekkür notu..."
                     style={{ marginBottom: 8 }}
                   />
+                  {thankYouPhotos[item.id] ? (
+                    <Image
+                      source={{ uri: thankYouPhotos[item.id] }}
+                      style={styles.thankYouPhoto}
+                      resizeMode="cover"
+                    />
+                  ) : null}
+                  <AppButton
+                    title={
+                      thankYouPhotos[item.id]
+                        ? 'Teşekkür Fotoğrafını Değiştir'
+                        : 'Teşekkür Fotoğrafı Ekle (Kamera)'
+                    }
+                    variant="outline"
+                    onPress={() => setActiveCameraWishId(item.id)}
+                    style={{ marginBottom: 8, paddingVertical: 10 }}
+                  />
                   <AppButton
                     title="Hayal Gerçekleşti Olarak İşaretle"
                     variant="secondary"
@@ -94,6 +115,16 @@ export default function OfficerWishesScreen() {
             subtitle="'Hayal Ekle' sekmesinden ilk hayali ekleyebilirsiniz."
           />
         }
+      />
+
+      <CameraCaptureModal
+        visible={Boolean(activeCameraWishId)}
+        onClose={() => setActiveCameraWishId(null)}
+        onCapture={(uri) => {
+          if (activeCameraWishId) {
+            setThankYouPhotos((prev) => ({ ...prev, [activeCameraWishId]: uri }));
+          }
+        }}
       />
     </View>
   );
@@ -172,5 +203,12 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     paddingTop: SPACING.md,
+  },
+  thankYouPhoto: {
+    width: '100%',
+    height: 140,
+    borderRadius: RADIUS.md,
+    marginBottom: 8,
+    backgroundColor: COLORS.border,
   },
 });

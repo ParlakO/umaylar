@@ -31,6 +31,7 @@ function mapWishRow(row) {
     status: row.status,
     createdAt: row.created_at,
     thankYouNote: row.thank_you_note || '',
+    photoUri: row.photo_uri || '',
   };
 }
 
@@ -76,7 +77,8 @@ export async function initDatabase() {
       officer_id TEXT NOT NULL,
       status TEXT NOT NULL,
       created_at TEXT NOT NULL,
-      thank_you_note TEXT DEFAULT ''
+      thank_you_note TEXT DEFAULT '',
+      photo_uri TEXT DEFAULT ''
     );
 
     CREATE TABLE IF NOT EXISTS supports (
@@ -91,6 +93,13 @@ export async function initDatabase() {
       FOREIGN KEY (wish_id) REFERENCES wishes(id) ON DELETE CASCADE
     );
   `);
+
+  // Mevcut veritabanı için photo_uri sütunu migration (W9)
+  try {
+    await db.execAsync("ALTER TABLE wishes ADD COLUMN photo_uri TEXT DEFAULT '';");
+  } catch {
+    // Sütun zaten varsa yoksay
+  }
 
   // İlk açılışta tablolar boşsa örnek başlangıç (seed) verilerini ekle
   const existingUsers = await db.getFirstAsync('SELECT COUNT(*) as count FROM users;');
@@ -175,8 +184,8 @@ export async function insertWishRecord(wish) {
 
   await db.runAsync(
     `INSERT INTO wishes
-      (id, title, description, child_alias, child_age, dream_type, support_type, city, institution, officer_id, status, created_at, thank_you_note)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+      (id, title, description, child_alias, child_age, dream_type, support_type, city, institution, officer_id, status, created_at, thank_you_note, photo_uri)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
     [
       wish.id,
       wish.title,
@@ -191,6 +200,7 @@ export async function insertWishRecord(wish) {
       wish.status,
       wish.createdAt,
       wish.thankYouNote || '',
+      wish.photoUri || '',
     ]
   );
 }
@@ -230,14 +240,21 @@ export async function updateSupportStatusRecord(supportId, status) {
   await db.runAsync('UPDATE supports SET status = ? WHERE id = ?;', [status, supportId]);
 }
 
-export async function fulfillWishRecord(wishId, thankYouNote) {
+export async function fulfillWishRecord(wishId, thankYouNote, thankYouPhotoUri = '') {
   const db = await getDb();
   if (!db) return;
 
-  await db.runAsync(
-    'UPDATE wishes SET status = ?, thank_you_note = ? WHERE id = ?;',
-    ['fulfilled', thankYouNote, wishId]
-  );
+  if (thankYouPhotoUri) {
+    await db.runAsync(
+      'UPDATE wishes SET status = ?, thank_you_note = ?, photo_uri = ? WHERE id = ?;',
+      ['fulfilled', thankYouNote, thankYouPhotoUri, wishId]
+    );
+  } else {
+    await db.runAsync(
+      'UPDATE wishes SET status = ?, thank_you_note = ? WHERE id = ?;',
+      ['fulfilled', thankYouNote, wishId]
+    );
+  }
   await db.runAsync(
     'UPDATE supports SET status = ? WHERE wish_id = ?;',
     ['completed', wishId]

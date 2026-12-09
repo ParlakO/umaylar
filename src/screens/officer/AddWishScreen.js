@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
   Text,
+  Image,
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
@@ -18,6 +19,7 @@ import { fetchTurkishCities } from '../../services/locationApi';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
 import StatusBanner from '../../components/StatusBanner';
+import CameraCaptureModal from '../../components/CameraCaptureModal';
 
 export default function AddWishScreen({ navigation }) {
   const { user } = useAuth();
@@ -30,6 +32,8 @@ export default function AddWishScreen({ navigation }) {
   const [city, setCity] = useState(user?.city || '');
   const [dreamType, setDreamType] = useState('item');
   const [supportType, setSupportType] = useState('material');
+  const [photoUri, setPhotoUri] = useState('');
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
 
   // W8: Açık API üzerinden şehir listesi, yüklenme ve hata/çevrimdışı durumları
@@ -98,12 +102,14 @@ export default function AddWishScreen({ navigation }) {
       supportType,
       city,
       officer: user,
+      photoUri,
     });
 
     setTitle('');
     setDescription('');
     setChildAlias('');
     setChildAge('');
+    setPhotoUri('');
 
     Alert.alert(
       'Hayal Kaydedildi',
@@ -274,7 +280,42 @@ export default function AddWishScreen({ navigation }) {
         ))}
       </View>
 
+      <Text style={styles.selectorLabel}>Hayal Görseli (İsteğe Bağlı)</Text>
+      <View style={styles.photoBox}>
+        {photoUri ? (
+          <View>
+            <Image source={{ uri: photoUri }} style={styles.photoPreview} resizeMode="cover" />
+            <View style={styles.photoActions}>
+              <AppButton
+                title="Yeniden Çek"
+                variant="outline"
+                onPress={() => setCameraOpen(true)}
+                style={{ flex: 1, paddingVertical: 10 }}
+              />
+              <AppButton
+                title="Kaldır"
+                variant="danger"
+                onPress={() => setPhotoUri('')}
+                style={{ flex: 1, paddingVertical: 10 }}
+              />
+            </View>
+          </View>
+        ) : (
+          <AppButton
+            title="Kamera ile Eşya / Çizim Fotoğrafı Çek"
+            variant="outline"
+            onPress={() => setCameraOpen(true)}
+          />
+        )}
+      </View>
+
       <AppButton title="Admin Onayına Gönder" onPress={handleSave} style={{ marginTop: SPACING.sm }} />
+
+      <CameraCaptureModal
+        visible={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(uri) => setPhotoUri(uri)}
+      />
     </ScrollView>
   );
 }
@@ -386,5 +427,19 @@ const styles = StyleSheet.create({
   },
   optionTextActive: {
     color: COLORS.white,
+  },
+  photoBox: {
+    marginBottom: SPACING.md,
+  },
+  photoPreview: {
+    width: '100%',
+    height: 160,
+    borderRadius: RADIUS.md,
+    marginBottom: SPACING.sm,
+    backgroundColor: COLORS.border,
+  },
+  photoActions: {
+    flexDirection: 'row',
+    gap: 8,
   },
 });
