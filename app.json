@@ -17,6 +17,10 @@
     },
     "experiments": {
       "baseUrl": "/umaylar"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font"
+    ]
   }
 }
