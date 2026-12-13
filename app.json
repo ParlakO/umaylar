@@ -11,6 +11,12 @@
     },
     "android": {
       "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "experiments": {
+      "baseUrl": "/umaylar"
     }
   }
 }

@@ -1,5 +1,13 @@
 # Umaylar
 
+[![CI & Deploy Web (GitHub Pages)](https://github.com/ParlakO/umaylar/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/ParlakO/umaylar/actions/workflows/deploy-web.yml)
+
+> **Canlı Uygulama (Live Demo — GitHub Pages, Ücretsiz):**  
+> https://parlako.github.io/umaylar/
+>
+> - **Otomatik CI/CD (GitHub Actions → GitHub Pages):** `main` dalına her push yapıldığında önce `npm test` (10 birim testi) çalıştırılır; testler geçtikten sonra `npx expo export --platform web` ile derlenip otomatik olarak yayına alınır.
+> - **Not:** Ücretsiz statik barındırma olduğu için uyuma (sleep) süresi yoktur, doğrudan tarayıcıdan (veya telefondan) anında açılır.
+
 Kimsesiz çocuklar yurdu ve çocuk evlerinde kalan çocukların hayallerini, onlara destek olmak isteyen gönüllülerle buluşturan mobil uygulama.
 
 *Mobile Application Development* dersi final projesi olarak **React Native (Expo)** ile geliştiriyorum.

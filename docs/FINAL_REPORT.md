@@ -2,7 +2,9 @@
 
 **Ders:** Mobile Application Development  
 **Platform:** React Native + Expo (SDK 52, JavaScript)  
-**Depo:** `https://github.com/ParlakO/umaylar`  
+**GitHub Deposu:** `https://github.com/ParlakO/umaylar`  
+**Canlı Uygulama (Live Demo):** `https://parlako.github.io/umaylar/`  
+**Git İstatistikleri:** 26+ commit, 6 özellik/dokümantasyon dalı (`feat/*`, `chore/*`)  
 **Tarih:** Aralık 2026  
 
 ---
@@ -78,6 +80,40 @@ Tarayıcı önizlemesi için platforma özel `src/database/db.web.js` dosyası e
 
 ---
 
-## 7. Sonuç ve Gelecek Geliştirmeler
+## 7. Kurulum, Çalıştırma ve Teknik Zorluklar
+
+### Kurulum ve Çalıştırma
+```bash
+git clone https://github.com/ParlakO/umaylar.git
+cd umaylar
+npm install
+npm test            # 10 birim testini çalıştırır
+npx expo start      # Mobil (Expo Go QR kodu)
+npx expo start --web # Tarayıcı önizlemesi
+```
+
+### Karşılaşılan Teknik Zorluklar ve Çözümleri
+- **`expo-sqlite` Web Uyumluluğu:** `expo-sqlite` tarayıcıda WASM/Worker gerektirdiğinden platforma özel `src/database/db.web.js` (`AsyncStorage` tabanlı) geliştirilerek hem mobilde gerçek SQLite hem webde kesintisiz çalışma sağlandı.
+- **Açık API Yönlendirme ve Çevrimdışı Durum:** TurkiyeAPI'nin `308` yönlendirmesi doğrudan `api.turkiyeapi.dev` adresine çekildi; 8 sn `AbortController` zaman aşımı ve `StatusBanner` ile çevrimdışı modda manuel şehir girişi desteklendi.
+- **GitHub Pages Alt Dizin Yayını:** `app.json` içine `experiments.baseUrl: "/umaylar"` eklendi ve GitHub Actions workflow'una `.nojekyll` + `404.html` adımı konarak ücretsiz, otomatik CI/CD yayını sağlandı.
+
+---
+
+## 8. Ekran Görüntüleri (PDF Teslimi İçin)
+
+*Aşağıdaki 9 ekranın görüntüleri canlı uygulama (`https://parlako.github.io/umaylar/`) veya Expo Go üzerinden alınarak PDF çıktısına eklenmiştir:*
+1. Giriş Ekranı (Rol Seçimi & TR/EN)
+2. Gönüllü — Hayal Akışı & Filtreler
+3. Gönüllü — Hayal Detayı & Canlı Konum Özeti
+4. Gönüllü — Şehir Bazlı Leaflet Haritası
+5. Gönüllü — Desteklerim
+6. Kurum Yetkilisi — Kurum Hayalleri & Destek Onayı
+7. Kurum Yetkilisi — Yeni Hayal Ekle (Canlı Şehir API & Kamera)
+8. Admin — Moderasyon & Özet İstatistikler
+9. Ortak — Profil & Dil Seçimi
+
+---
+
+## 9. Sonuç ve Gelecek Geliştirmeler
 
 Umaylar, 6 aşamalı (Faz 0–Faz 6) artımlı geliştirme ve düzenli Git dal/commit disipliniyle tamamlanmıştır. Gelecek sürümlerde Firebase/Supabase tabanlı gerçek zamanlı çok kullanıcılı senkronizasyon, kurum doğrulama belge yükleme ve push bildirim sunucusu entegrasyonu eklenebilir.
