@@ -110,5 +110,7 @@ Telefonunda **Expo Go** uygulamasını açıp terminaldeki QR kodu okutarak (vey
 
 ## Rapor ve Sunum Dokümanları
 
-- [Final Proje Raporu (docs/FINAL_REPORT.md)](./docs/FINAL_REPORT.md)
-- [Sunum ve Canlı Demo Planı (docs/PRESENTATION_OUTLINE.md)](./docs/PRESENTATION_OUTLINE.md)
+- [Final Proje Raporu — PDF (docs/Umaylar_Final_Report.pdf)](./docs/Umaylar_Final_Report.pdf)
+- [16:9 Sunum Slaytları — PDF (docs/Umaylar_Presentation.pdf)](./docs/Umaylar_Presentation.pdf)
+- [Final Proje Raporu — Markdown (docs/FINAL_REPORT.md)](./docs/FINAL_REPORT.md)
+- [Sunum ve Canlı Demo Planı — Markdown (docs/PRESENTATION_OUTLINE.md)](./docs/PRESENTATION_OUTLINE.md)
