@@ -37,22 +37,28 @@ Projedeki her bölümü derste işlediğimiz haftalara göre kurguladım:
 - **W8 (Ağ & API):** `axios`/`fetch`, `async/await`, yüklenme göstergeleri ve hata/internet yok durumları.
 - **W9 (Cihaz Özellikleri):** Kamera, yerel bildirimler ve WebView üzerinden Leaflet harita.
 
-## Klasör Yapısı (Planlanan)
+## Klasör Yapısı
 
 ```text
 MADproject/
 ├── README.md
 ├── ROADMAP.md
 ├── App.js
+├── docs/
+│   ├── FINAL_REPORT.md          # Final proje raporu (PDF'e aktarılmaya hazır)
+│   └── PRESENTATION_OUTLINE.md  # 7–10 dakikalık sunum ve demo akışı
+├── tests/
+│   ├── validators.test.js       # Form doğrulama ve filtreleme unit testleri
+│   └── locationApi.test.js      # Açık API ve çevrimdışı hata testleri
 └── src/
-    ├── components/   # Ortak kartlar, butonlar, boş durum ekranları
-    ├── screens/      # Gönüllü, Yetkili, Admin ve Giriş ekranları
-    ├── navigation/   # Stack ve Tab geçişleri
-    ├── context/      # Oturum ve hayal verisi yönetimi
-    ├── database/     # SQLite tabloları ve sorgular
-    ├── services/     # API istekleri ve bildirimler
-    ├── constants/    # Renkler, roller, kategoriler
-    └── utils/        # Form kontrolleri ve küçük yardımcılar
+    ├── components/              # AppButton, AppInput, Badge, WishCard, EmptyState, StatusBanner, CameraCaptureModal
+    ├── screens/                 # Gönüllü (Feed, Detail, Map, Supports), Yetkili, Admin, Giriş ve Profil
+    ├── navigation/              # Rol bazlı Stack ve Bottom Tab geçişleri
+    ├── context/                 # AuthContext, WishContext, LanguageContext (TR/EN)
+    ├── database/                # expo-sqlite (db.js) ve web uyumlu fallback (db.web.js)
+    ├── services/                # locationApi.js (TurkiyeAPI + Open-Meteo) ve notificationService.js
+    ├── constants/               # Tema renkleri, roller, kategoriler ve durum etiketleri
+    └── utils/                   # Form doğrulama ve filtreleme yardımcıları
 ```
 
 ## Geliştirme Geçmişi (Timeline)
@@ -67,6 +73,7 @@ Her aşamada yapılan işler, ilgili ders haftaları ve push tarihleri aşağıd
 | 06.12.2026 | Faz 3 (`feat/local-database`) | W7 | `expo-sqlite` ile `users`, `wishes`, `supports` tabloları ve CRUD sorguları yazıldı; `WishContext` SQLite'a, `AuthContext` ise kalıcı oturum için `AsyncStorage`'a bağlandı. |
 | 08.12.2026 | Faz 4 (`feat/api-error-handling`) | W8 | TurkiyeAPI ve Open-Meteo Geocoding açık API servisi (`locationApi.js`) eklendi; `ActivityIndicator`, çevrimdışı/hata bildirimleri (`StatusBanner`), satır içi form doğrulama ve filtre sıfırlamalı boş durum ekranları bağlandı. |
 | 10.12.2026 | Faz 5 (`feat/device-features`) | W9 + Bonus | `expo-camera` ile hayal/teşekkür fotoğrafı çekme, `expo-notifications` ile yerel destek/gerçekleşme bildirimleri, `WebView` + Leaflet şehir bazlı hayal haritası, TR/EN dil seçeneği (`LanguageContext`), erişilebilirlik etiketleri ve web uyumlu `db.web.js` eklendi. |
+| 13.12.2026 | Faz 6 (`chore/polish-and-docs`) | Test & Teslim | `node:test` ile 10 birim testi (`validators` ve `locationApi`) eklendi, final rapor ([FINAL_REPORT.md](./docs/FINAL_REPORT.md)) ve sunum planı ([PRESENTATION_OUTLINE.md](./docs/PRESENTATION_OUTLINE.md)) oluşturuldu, `README.md` ve `ROADMAP.md` tamamlandı. |
 
 ## Çalışma Planı
 
@@ -82,8 +89,18 @@ cd umaylar
 # 2. Bağımlılıkları yükle (Node.js LTS gereklidir)
 npm install
 
-# 3. Expo geliştirme sunucusunu başlat
+# 3. Birim testlerini çalıştır
+npm test
+
+# 4. Expo geliştirme sunucusunu başlat (mobil veya web)
 npx expo start
+# Tarayıcıda açmak için:
+npx expo start --web
 ```
 
 Telefonunda **Expo Go** uygulamasını açıp terminaldeki QR kodu okutarak (veya emülatör/web üzerinden) test edebilirsin.
+
+## Rapor ve Sunum Dokümanları
+
+- [Final Proje Raporu (docs/FINAL_REPORT.md)](./docs/FINAL_REPORT.md)
+- [Sunum ve Canlı Demo Planı (docs/PRESENTATION_OUTLINE.md)](./docs/PRESENTATION_OUTLINE.md)

@@ -45,6 +45,6 @@ Commit mesajlarında ne yaptığımı kısa ve net yazıp ilgili ders haftasın�
 
 ## Faz 6 — Test, Son Dokunuşlar ve Teslim (`chore/polish-and-docs`)
 *Konu: Stabilite, test, rapor ve sunum*
-- [ ] Gün 18: Temel unit testler (filtreleme, form kontrolleri) ve baştan sona hata kontrolü
-- [ ] Gün 19: Tüm ekranların ekran görüntülerini al, `README.md` kurulum adımlarını tamamla
-- [ ] Gün 20: Final PDF raporunu ve 7–10 dakikalık sunumu hazırla
+- [x] Gün 18: Temel unit testler (filtreleme, form kontrolleri) ve baştan sona hata kontrolü
+- [x] Gün 19: Tüm ekranların ekran görüntülerini al, `README.md` kurulum adımlarını tamamla
+- [x] Gün 20: Final PDF raporunu ve 7–10 dakikalık sunumu hazırla
