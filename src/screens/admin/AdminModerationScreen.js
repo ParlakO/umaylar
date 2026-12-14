@@ -1,7 +1,7 @@
 // W2 (Array filter/reduce) & W3 (State, Conditional Rendering) & W6 (FlatList)
 import React from 'react';
 import { View, Text, FlatList, StyleSheet, Alert } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
 import Badge from '../../components/Badge';
@@ -102,22 +102,23 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   statNumber: {
     fontSize: 22,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.warning,
   },
   statLabel: {
     fontSize: 12,
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
     marginTop: 2,
-    fontWeight: '600',
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginHorizontal: SPACING.md,
     marginTop: SPACING.md,
@@ -133,22 +134,25 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   title: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginTop: 8,
   },
   meta: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
     marginTop: 2,
     marginBottom: 8,
   },
   desc: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 20,
     marginBottom: SPACING.md,

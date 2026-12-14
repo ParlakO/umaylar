@@ -1,7 +1,7 @@
 // W3 (List Rendering) & W6 (FlatList) - Gönüllünün üstlendiği destekler
 import React from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
 import Badge from '../../components/Badge';
@@ -67,28 +67,32 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   title: {
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginTop: SPACING.sm,
   },
   institution: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
     marginTop: 2,
     marginBottom: SPACING.sm,
   },
   message: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 20,
     marginBottom: SPACING.sm,
   },
   date: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
 });

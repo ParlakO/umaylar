@@ -5,7 +5,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../constants/theme';
+import { COLORS, FONTS } from '../constants/theme';
 import { ROLES } from '../constants/options';
 import { useAuth } from '../context/AuthContext';
 import { useWishes } from '../context/WishContext';
@@ -31,6 +31,7 @@ function VolunteerFeedStack() {
       screenOptions={{
         headerStyle: { backgroundColor: COLORS.surface },
         headerTintColor: COLORS.text,
+        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
       }}
     >
       <Stack.Screen
@@ -54,8 +55,10 @@ function VolunteerTabs() {
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: COLORS.surface },
         headerTintColor: COLORS.text,
+        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
         tabBarIcon: ({ color, size }) => {
           const icons = {
             Hayaller: 'sparkles-outline',
@@ -98,8 +101,10 @@ function OfficerTabs() {
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: COLORS.surface },
         headerTintColor: COLORS.text,
+        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
         tabBarIcon: ({ color, size }) => {
           const icons = {
             'Kurum Hayalleri': 'list-outline',
@@ -136,8 +141,10 @@ function AdminTabs() {
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: COLORS.surface },
         headerTintColor: COLORS.text,
+        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
         tabBarIcon: ({ color, size }) => {
           const icons = {
             Moderasyon: 'shield-checkmark-outline',
@@ -201,7 +208,7 @@ const styles = StyleSheet.create({
   },
   splashText: {
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
   },
 });

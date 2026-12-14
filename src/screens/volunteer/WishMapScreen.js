@@ -2,7 +2,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   headerText: {
     flex: 1,
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.primary,
   },
   mapContainer: {
@@ -201,15 +201,16 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.sm,
   },
   webview: {
     flex: 1,
   },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginHorizontal: SPACING.md,
     marginBottom: SPACING.sm,
@@ -227,7 +228,8 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderRadius: RADIUS.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   cityLeft: {
     flexDirection: 'row',
@@ -236,12 +238,12 @@ const styles = StyleSheet.create({
   },
   cityName: {
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   cityStats: {
     fontSize: 12,
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
-    fontWeight: '600',
   },
 });
