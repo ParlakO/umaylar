@@ -10,6 +10,7 @@ import { ROLES } from '../constants/options';
 import { useAuth } from '../context/AuthContext';
 import { useWishes } from '../context/WishContext';
 import { useLanguage } from '../context/LanguageContext';
+import WebContainer from '../components/WebContainer';
 
 import LoginScreen from '../screens/auth/LoginScreen';
 import ProfileScreen from '../screens/common/ProfileScreen';
@@ -187,11 +188,29 @@ export default function RootNavigator() {
         {!user ? (
           <Stack.Screen name="Login" component={LoginScreen} />
         ) : user.role === ROLES.VOLUNTEER ? (
-          <Stack.Screen name="VolunteerRoot" component={VolunteerTabs} />
+          <Stack.Screen name="VolunteerRoot">
+            {() => (
+              <WebContainer>
+                <VolunteerTabs />
+              </WebContainer>
+            )}
+          </Stack.Screen>
         ) : user.role === ROLES.OFFICER ? (
-          <Stack.Screen name="OfficerRoot" component={OfficerTabs} />
+          <Stack.Screen name="OfficerRoot">
+            {() => (
+              <WebContainer>
+                <OfficerTabs />
+              </WebContainer>
+            )}
+          </Stack.Screen>
         ) : (
-          <Stack.Screen name="AdminRoot" component={AdminTabs} />
+          <Stack.Screen name="AdminRoot">
+            {() => (
+              <WebContainer>
+                <AdminTabs />
+              </WebContainer>
+            )}
+          </Stack.Screen>
         )}
       </Stack.Navigator>
     </NavigationContainer>
