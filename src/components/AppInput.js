@@ -1,7 +1,7 @@
 // W3 (Forms) & W6 (TextInput) & W8 (Inline Validation) - Etiketli metin girişi bileşeni
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, SPACING } from '../constants/theme';
 
 export default function AppInput({
   label,
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.text,
     marginBottom: 6,
   },
@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
   },
   inputError: {
@@ -69,12 +70,13 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 12,
+    fontFamily: FONTS.medium,
     color: COLORS.danger,
     marginTop: 4,
-    fontWeight: '500',
   },
   helperText: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
     marginTop: 4,
   },
