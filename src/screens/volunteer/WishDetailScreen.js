@@ -10,7 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { STATUS_META, WISH_STATUS } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
@@ -247,39 +247,42 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
-    padding: SPACING.md,
+    padding: SPACING.md + 2,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
     marginBottom: SPACING.md,
+    ...SHADOWS.sm,
   },
   wishPhoto: {
     width: '100%',
-    height: 180,
+    height: 190,
     borderRadius: RADIUS.md,
     marginBottom: SPACING.sm,
     backgroundColor: COLORS.border,
   },
   title: {
-    fontSize: 20,
-    fontWeight: '800',
+    fontSize: 21,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginTop: SPACING.sm,
     marginBottom: SPACING.sm,
   },
   description: {
     fontSize: 15,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
-    lineHeight: 22,
+    lineHeight: 23,
     marginBottom: SPACING.md,
   },
   metaGrid: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: COLORS.borderLight,
     paddingTop: SPACING.sm,
     gap: 6,
   },
   metaItem: {
     fontSize: 14,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
   },
   locationCard: {
@@ -287,8 +290,9 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     padding: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
     marginBottom: SPACING.md,
+    ...SHADOWS.sm,
   },
   locationHeader: {
     flexDirection: 'row',
@@ -298,7 +302,7 @@ const styles = StyleSheet.create({
   },
   locationTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
   },
   loadingRow: {
@@ -309,6 +313,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
   locationDetails: {
@@ -316,11 +321,12 @@ const styles = StyleSheet.create({
   },
   locationText: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.text,
   },
   locationSubtext: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
   thankYouBox: {
@@ -331,30 +337,33 @@ const styles = StyleSheet.create({
   },
   thankYouTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.success,
     marginBottom: 4,
   },
   thankYouText: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 20,
   },
   formCard: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
-    padding: SPACING.md,
+    padding: SPACING.md + 2,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   formTitle: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 4,
   },
   formSubtitle: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
     marginBottom: SPACING.md,
     lineHeight: 19,
@@ -366,8 +375,8 @@ const styles = StyleSheet.create({
   },
   closedText: {
     fontSize: 14,
+    fontFamily: FONTS.semiBold,
     color: COLORS.primary,
-    fontWeight: '600',
     textAlign: 'center',
   },
 });
