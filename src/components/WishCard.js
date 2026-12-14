@@ -2,7 +2,7 @@
 import React from 'react';
 import { TouchableOpacity, View, Text, Image, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
 import { STATUS_META } from '../constants/options';
 import Badge from './Badge';
 
@@ -51,14 +51,15 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
-    padding: SPACING.md,
+    padding: SPACING.md + 2,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   photo: {
     width: '100%',
-    height: 140,
+    height: 150,
     borderRadius: RADIUS.md,
     marginBottom: SPACING.sm,
     backgroundColor: COLORS.border,
@@ -71,41 +72,44 @@ const styles = StyleSheet.create({
   },
   cityText: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
-    fontWeight: '500',
   },
   title: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
+    lineHeight: 23,
     marginBottom: 6,
   },
   description: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
-    lineHeight: 20,
-    marginBottom: SPACING.sm,
+    lineHeight: 21,
+    marginBottom: SPACING.sm + 2,
   },
   metaRow: {
     flexDirection: 'row',
     gap: 8,
-    marginBottom: SPACING.sm,
+    marginBottom: SPACING.sm + 2,
     flexWrap: 'wrap',
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: COLORS.borderLight,
     paddingTop: SPACING.sm,
   },
   childText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.text,
   },
   institutionText: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
 });
