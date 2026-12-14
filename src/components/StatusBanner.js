@@ -2,7 +2,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, SPACING } from '../constants/theme';
 
 const VARIANTS = {
   error: {
@@ -66,11 +66,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     marginBottom: 2,
   },
   message: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 18,
   },
@@ -83,6 +84,6 @@ const styles = StyleSheet.create({
   },
   retryText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
   },
 });

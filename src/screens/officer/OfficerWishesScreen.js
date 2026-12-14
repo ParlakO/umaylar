@@ -1,7 +1,7 @@
 // W3 (State, Conditional Rendering), W6 (FlatList, TextInput) & W9 (Kamera ile teşekkür fotoğrafı)
 import React, { useState } from 'react';
 import { View, Text, Image, FlatList, StyleSheet, Alert } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { STATUS_META, WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
 import Badge from '../../components/Badge';
@@ -145,7 +145,8 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   topRow: {
     flexDirection: 'row',
@@ -155,21 +156,24 @@ const styles = StyleSheet.create({
   },
   date: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
   title: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   meta: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
     marginTop: 2,
     marginBottom: 8,
   },
   desc: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 20,
   },

@@ -11,7 +11,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SPACING } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
 import { validateWishFormFields } from '../../utils/validators';
@@ -337,8 +337,8 @@ const styles = StyleSheet.create({
   },
   privacyText: {
     fontSize: 13,
+    fontFamily: FONTS.semiBold,
     color: COLORS.warning,
-    fontWeight: '600',
     lineHeight: 18,
   },
   row: {
@@ -365,11 +365,12 @@ const styles = StyleSheet.create({
   },
   cityApiTitle: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
   },
   loadingText: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
   cityChips: {
@@ -390,7 +391,7 @@ const styles = StyleSheet.create({
   },
   cityChipText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.text,
   },
   cityChipTextActive: {
@@ -398,7 +399,7 @@ const styles = StyleSheet.create({
   },
   selectorLabel: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.text,
     marginBottom: 6,
   },
@@ -422,7 +423,7 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
   },
   optionTextActive: {

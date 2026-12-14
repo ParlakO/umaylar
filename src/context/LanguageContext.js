@@ -6,8 +6,13 @@ const LANGUAGE_STORAGE_KEY = '@umaylar_language';
 
 const TRANSLATIONS = {
   tr: {
-    brandSubtitle: 'Çocukların hayallerini güvenli biçimde gönüllülerle buluşturun.',
-    selectRole: 'Giriş Rolünü Seçin',
+    heroBadge: 'GÜVENLİ GÖNÜLLÜLÜK PLATFORMU',
+    heroSlogan: 'Bir çocuğun hayaline uzanan güvenli el.',
+    brandSubtitle: 'Çocukların hayallerini gizlilik ilkeleriyle gönüllülerle buluşturun.',
+    selectRole: 'Devam etmek için rolünüzü seçin',
+    roleShortVolunteer: 'Gönüllü',
+    roleShortOfficer: 'Yetkili',
+    roleShortAdmin: 'Admin',
     volunteerLogin: 'Gönüllü Girişi',
     volunteerDesc: 'Onaylı hayalleri incele, maddi veya manevi destek ol.',
     officerLogin: 'Kurum Yetkilisi Girişi',
@@ -46,8 +51,13 @@ const TRANSLATIONS = {
     fulfilledCount: 'gerçekleşen',
   },
   en: {
-    brandSubtitle: 'Safely connect children’s wishes with caring volunteers.',
-    selectRole: 'Choose Your Role',
+    heroBadge: 'SAFE VOLUNTEERING PLATFORM',
+    heroSlogan: 'A safe helping hand toward a child’s dream.',
+    brandSubtitle: 'Connect children’s wishes with volunteers while protecting privacy.',
+    selectRole: 'Choose your role to continue',
+    roleShortVolunteer: 'Volunteer',
+    roleShortOfficer: 'Officer',
+    roleShortAdmin: 'Admin',
     volunteerLogin: 'Volunteer Sign In',
     volunteerDesc: 'Browse approved wishes and offer material or moral support.',
     officerLogin: 'Institution Officer Sign In',

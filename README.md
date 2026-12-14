@@ -82,6 +82,7 @@ Her aşamada yapılan işler, ilgili ders haftaları ve push tarihleri aşağıd
 | 08.12.2026 | Faz 4 (`feat/api-error-handling`) | W8 | TurkiyeAPI ve Open-Meteo Geocoding açık API servisi (`locationApi.js`) eklendi; `ActivityIndicator`, çevrimdışı/hata bildirimleri (`StatusBanner`), satır içi form doğrulama ve filtre sıfırlamalı boş durum ekranları bağlandı. |
 | 10.12.2026 | Faz 5 (`feat/device-features`) | W9 + Bonus | `expo-camera` ile hayal/teşekkür fotoğrafı çekme, `expo-notifications` ile yerel destek/gerçekleşme bildirimleri, `WebView` + Leaflet şehir bazlı hayal haritası, TR/EN dil seçeneği (`LanguageContext`), erişilebilirlik etiketleri ve web uyumlu `db.web.js` eklendi. |
 | 13.12.2026 | Faz 6 (`chore/polish-and-docs`) | Test & Teslim | `node:test` ile 10 birim testi (`validators` ve `locationApi`) eklendi, final rapor ([FINAL_REPORT.md](./docs/FINAL_REPORT.md)) ve sunum planı ([PRESENTATION_OUTLINE.md](./docs/PRESENTATION_OUTLINE.md)) oluşturuldu, `README.md` ve `ROADMAP.md` tamamlandı. |
+| 14.12.2026 | UI Redesign (`feat/ui-redesign`) | Arayüz Yenileme | Plus Jakarta Sans tipografi ölçeği, gölge/renk tokenları, lisanslı gönüllülük görselleri (`assets/CREDITS.md`), özel Umaylar logosu/favicon, hero fotoğraflı ve geniş ekran split giriş ekranı, ortalanmış web düzeni, yenilenen kartlar ve güncel PDF rapor/sunum eklendi. |
 
 ## Çalışma Planı
 

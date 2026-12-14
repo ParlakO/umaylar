@@ -1,7 +1,7 @@
 // W3 (Props) & W4 (StyleSheet) - Durum ve kategori etiketi
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, RADIUS } from '../constants/theme';
+import { COLORS, FONTS, RADIUS } from '../constants/theme';
 
 export default function Badge({ label, color = COLORS.primary, bg = COLORS.primaryLight, style }) {
   return (
@@ -20,6 +20,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
   },
 });

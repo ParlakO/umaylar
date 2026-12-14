@@ -12,7 +12,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { DREAM_TYPES, SUPPORT_TYPES, WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
 import { filterWishes } from '../../utils/validators';
@@ -173,16 +173,18 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     marginHorizontal: SPACING.md,
     marginTop: SPACING.md,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     borderRadius: RADIUS.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
+    ...SHADOWS.sm,
   },
   searchInput: {
     flex: 1,
-    paddingVertical: 10,
+    paddingVertical: 11,
     paddingHorizontal: 8,
     fontSize: 15,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
   },
   filterRow: {
@@ -212,7 +214,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
   },
   chipTextActive: {
@@ -234,6 +236,7 @@ const styles = StyleSheet.create({
   },
   loadingLabel: {
     fontSize: 14,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
   },
 });

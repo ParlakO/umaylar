@@ -3,7 +3,7 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, RADIUS, SPACING } from '../../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { ROLE_LABELS } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -93,8 +93,9 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
     marginBottom: SPACING.md,
+    ...SHADOWS.sm,
   },
   avatar: {
     width: 72,
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 20,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   infoList: {
@@ -120,6 +121,7 @@ const styles = StyleSheet.create({
   },
   infoRow: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
   },
   langCard: {
@@ -127,17 +129,19 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     padding: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderLight,
     marginBottom: SPACING.md,
+    ...SHADOWS.sm,
   },
   langTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 4,
   },
   langDesc: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
   },
@@ -160,7 +164,7 @@ const styles = StyleSheet.create({
   },
   langBtnText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.textSecondary,
   },
   langBtnTextActive: {
@@ -174,12 +178,13 @@ const styles = StyleSheet.create({
   },
   infoBoxTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
     marginBottom: 4,
   },
   infoBoxText: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.text,
     lineHeight: 19,
   },

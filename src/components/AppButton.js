@@ -1,7 +1,7 @@
 // W3 (Props) & W6 (TouchableOpacity) - Tekrar kullanılabilir buton bileşeni
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
 
 export default function AppButton({
   title,
@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SHADOWS.sm,
   },
   secondary: {
     backgroundColor: COLORS.accent,
@@ -72,7 +73,7 @@ const styles = StyleSheet.create({
   text: {
     color: COLORS.white,
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: FONTS.semiBold,
   },
   outlineText: {
     color: COLORS.primary,
