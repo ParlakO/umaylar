@@ -240,6 +240,16 @@ export async function updateSupportStatusRecord(supportId, status) {
   await db.runAsync('UPDATE supports SET status = ? WHERE id = ?;', [status, supportId]);
 }
 
+export async function rejectSupportRecord(supportId, wishId) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db.runAsync('UPDATE supports SET status = ? WHERE id = ?;', ['rejected', supportId]);
+  if (wishId) {
+    await db.runAsync('UPDATE wishes SET status = ? WHERE id = ?;', ['open', wishId]);
+  }
+}
+
 export async function fulfillWishRecord(wishId, thankYouNote, thankYouPhotoUri = '') {
   const db = await getDb();
   if (!db) return;

@@ -1,4 +1,4 @@
-// Giriş Ekranı: Kırmızı tema, Koyu/Aydınlık geçiş, TR/EN, rol ve 12 kişi seçici
+// Giriş Ekranı: Kırmızı tema, Koyu/Aydınlık geçiş, TR/EN, klavye uyumlu modern mizanpaj
 import React, { useState } from 'react';
 import {
   View,
@@ -7,6 +7,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  KeyboardAvoidingView,
+  Platform,
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -83,7 +85,7 @@ export default function LoginScreen() {
   );
 
   const formBlock = (
-    <View style={[styles.formOuter, isWide && styles.formOuterWide]}>
+    <View style={[styles.formOuter, !isWide && styles.formSheetMobile, isWide && styles.formOuterWide]}>
       <View style={styles.formInner}>
         <View style={styles.topBar}>
           <View style={styles.brandRow}>
@@ -103,7 +105,7 @@ export default function LoginScreen() {
             >
               <Ionicons
                 name={isDark ? 'sunny-outline' : 'moon-outline'}
-                size={15}
+                size={16}
                 color={colors.primary}
               />
             </TouchableOpacity>
@@ -136,10 +138,13 @@ export default function LoginScreen() {
               >
                 <Ionicons
                   name={item.icon}
-                  size={18}
+                  size={17}
                   color={active ? colors.white : colors.primary}
                 />
-                <Text style={[styles.roleTabText, active && styles.roleTabTextActive]}>
+                <Text
+                  style={[styles.roleTabText, active && styles.roleTabTextActive]}
+                  numberOfLines={1}
+                >
                   {item.short}
                 </Text>
               </TouchableOpacity>
@@ -184,14 +189,20 @@ export default function LoginScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.mobileContainer}
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        {heroBlock}
-        {formBlock}
-      </ScrollView>
+        <ScrollView
+          contentContainerStyle={styles.mobileContainer}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          {heroBlock}
+          {formBlock}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -217,11 +228,12 @@ const createStyles = (colors) =>
       padding: SPACING.xl,
     },
     mobileContainer: {
+      flexGrow: 1,
       paddingBottom: SPACING.xl,
     },
     heroContainer: {
       width: '100%',
-      height: 220,
+      height: 240,
       position: 'relative',
       backgroundColor: '#5B0B13',
     },
@@ -242,13 +254,14 @@ const createStyles = (colors) =>
       right: 0,
       bottom: 0,
       top: 0,
-      backgroundColor: 'rgba(115, 14, 24, 0.56)',
+      backgroundColor: 'rgba(105, 12, 22, 0.56)',
       justifyContent: 'flex-end',
       padding: SPACING.lg,
+      paddingBottom: SPACING.xl + 6,
     },
     heroBadge: {
       alignSelf: 'flex-start',
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+      backgroundColor: 'rgba(255, 255, 255, 0.22)',
       paddingHorizontal: 10,
       paddingVertical: 4,
       borderRadius: RADIUS.full,
@@ -273,6 +286,13 @@ const createStyles = (colors) =>
     },
     formOuter: {
       padding: SPACING.lg,
+    },
+    formSheetMobile: {
+      marginTop: -22,
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      backgroundColor: colors.background,
+      paddingTop: SPACING.lg,
     },
     formOuterWide: {
       width: '100%',
@@ -312,8 +332,8 @@ const createStyles = (colors) =>
       gap: 6,
     },
     iconPill: {
-      width: 32,
-      height: 30,
+      width: 34,
+      height: 32,
       borderRadius: RADIUS.full,
       backgroundColor: colors.primaryLight,
       alignItems: 'center',
@@ -324,7 +344,7 @@ const createStyles = (colors) =>
       alignItems: 'center',
       gap: 4,
       paddingHorizontal: 10,
-      paddingVertical: 6,
+      paddingVertical: 7,
       borderRadius: RADIUS.full,
       backgroundColor: colors.primaryLight,
     },
@@ -342,7 +362,7 @@ const createStyles = (colors) =>
     roleSegment: {
       flexDirection: 'row',
       gap: 8,
-      marginBottom: SPACING.sm,
+      marginBottom: SPACING.sm + 2,
     },
     roleTab: {
       flex: 1,
@@ -350,8 +370,8 @@ const createStyles = (colors) =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: 6,
-      paddingVertical: 11,
-      paddingHorizontal: 8,
+      paddingVertical: 12,
+      paddingHorizontal: 6,
       borderRadius: RADIUS.md,
       backgroundColor: colors.surface,
       borderWidth: 1.5,
@@ -373,11 +393,13 @@ const createStyles = (colors) =>
     roleDescBox: {
       backgroundColor: colors.primaryLight,
       borderRadius: RADIUS.md,
-      padding: SPACING.sm + 4,
+      padding: SPACING.md - 2,
       marginBottom: SPACING.md,
+      borderWidth: 1,
+      borderColor: colors.border,
     },
     roleDescTitle: {
-      fontSize: 13,
+      fontSize: 13.5,
       fontFamily: FONTS.bold,
       color: colors.primaryDark,
       marginBottom: 2,

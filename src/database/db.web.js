@@ -89,6 +89,20 @@ export async function updateSupportStatusRecord(supportId, status) {
   await writeJson(SUPPORTS_KEY, next);
 }
 
+export async function rejectSupportRecord(supportId, wishId) {
+  const supports = await fetchAllSupports();
+  const nextSupports = supports.map((s) =>
+    s.id === supportId ? { ...s, status: 'rejected' } : s
+  );
+  await writeJson(SUPPORTS_KEY, nextSupports);
+
+  if (wishId) {
+    const wishes = await fetchAllWishes();
+    const nextWishes = wishes.map((w) => (w.id === wishId ? { ...w, status: 'open' } : w));
+    await writeJson(WISHES_KEY, nextWishes);
+  }
+}
+
 export async function fulfillWishRecord(wishId, thankYouNote, thankYouPhotoUri = '') {
   const wishes = await fetchAllWishes();
   const nextWishes = wishes.map((w) =>

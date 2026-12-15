@@ -6,6 +6,8 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   StyleSheet,
   Alert,
 } from 'react-native';
@@ -114,31 +116,56 @@ export default function WishDetailScreen({ route, navigation }) {
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <View style={styles.card}>
-        {wish.photoUri ? (
-          <Image source={{ uri: wish.photoUri }} style={styles.wishPhoto} resizeMode="cover" />
-        ) : null}
-        <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
-        <Text style={styles.title}>{wish.title}</Text>
-        <Text style={styles.description}>{wish.description}</Text>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.card}>
+          {wish.photoUri ? (
+            <Image source={{ uri: wish.photoUri }} style={styles.wishPhoto} resizeMode="cover" />
+          ) : null}
+          <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
+          <Text style={styles.title}>{wish.title}</Text>
+          <Text style={styles.description}>{wish.description}</Text>
 
-        <View style={styles.metaGrid}>
-          <Text style={styles.metaItem}>Çocuk: {wish.childAlias}</Text>
-          <Text style={styles.metaItem}>Kurum: {wish.institution}</Text>
-          <Text style={styles.metaItem}>Şehir: {wish.city}</Text>
-          <Text style={styles.metaItem}>
-            Tür: {wish.dreamType === 'item' ? 'Eşya Hayali' : 'Deneyim Hayali'}
-          </Text>
-          <Text style={styles.metaItem}>
-            Destek: {wish.supportType === 'material' ? 'Maddi Destek' : 'Manevi Destek'}
-          </Text>
+          <View style={styles.metaGrid}>
+            <View style={styles.metaRowItem}>
+              <Ionicons name="person-outline" size={16} color={colors.primary} />
+              <Text style={styles.metaLabel}>Çocuk</Text>
+              <Text style={styles.metaValue}>{wish.childAlias}</Text>
+            </View>
+            <View style={styles.metaRowItem}>
+              <Ionicons name="business-outline" size={16} color={colors.primary} />
+              <Text style={styles.metaLabel}>Kurum</Text>
+              <Text style={styles.metaValue}>{wish.institution}</Text>
+            </View>
+            <View style={styles.metaRowItem}>
+              <Ionicons name="location-outline" size={16} color={colors.primary} />
+              <Text style={styles.metaLabel}>Şehir</Text>
+              <Text style={styles.metaValue}>{wish.city}</Text>
+            </View>
+            <View style={styles.metaRowItem}>
+              <Ionicons name="sparkles-outline" size={16} color={colors.primary} />
+              <Text style={styles.metaLabel}>Tür</Text>
+              <Text style={styles.metaValue}>
+                {wish.dreamType === 'item' ? 'Eşya Hayali' : 'Deneyim Hayali'}
+              </Text>
+            </View>
+            <View style={styles.metaRowItem}>
+              <Ionicons name="heart-outline" size={16} color={colors.primary} />
+              <Text style={styles.metaLabel}>Destek</Text>
+              <Text style={styles.metaValue}>
+                {wish.supportType === 'material' ? 'Maddi Destek' : 'Manevi Destek'}
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
 
       <View style={styles.locationCard}>
         <View style={styles.locationHeader}>
@@ -229,6 +256,7 @@ export default function WishDetailScreen({ route, navigation }) {
         </View>
       )}
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -281,13 +309,26 @@ const createStyles = (colors) =>
     metaGrid: {
       borderTopWidth: 1,
       borderTopColor: colors.borderLight,
-      paddingTop: SPACING.sm,
-      gap: 6,
+      paddingTop: SPACING.md - 2,
+      gap: 10,
     },
-    metaItem: {
-      fontSize: 14,
-      fontFamily: FONTS.medium,
+    metaRowItem: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 8,
+    },
+    metaLabel: {
+      width: 56,
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
       color: colors.textSecondary,
+    },
+    metaValue: {
+      flex: 1,
+      fontSize: 13.5,
+      fontFamily: FONTS.medium,
+      color: colors.text,
+      textAlign: 'right',
     },
     locationCard: {
       backgroundColor: colors.surface,

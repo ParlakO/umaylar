@@ -1,4 +1,4 @@
-// W3 (State, List & Conditional Rendering), W6 (FlatList), W8 (Loading, Refresh, Empty & Error States)
+// Gönüllü Hayal Akışı — kesintisiz filtre çipleri, sonuç sayacı ve temiz arama mizanpajı
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -57,58 +57,71 @@ export default function VolunteerFeedScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.searchBox}>
-        <Ionicons name="search-outline" size={18} color={colors.textSecondary} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder="Hayal veya şehir ara..."
-          placeholderTextColor={colors.textSecondary}
-          style={styles.searchInput}
-        />
-        {query ? (
-          <TouchableOpacity onPress={() => setQuery('')}>
-            <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
-          </TouchableOpacity>
-        ) : null}
+      <View style={styles.topSection}>
+        <View style={styles.searchBox}>
+          <Ionicons name="search-outline" size={18} color={colors.textSecondary} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Hayal veya şehir ara..."
+            placeholderTextColor={colors.textSecondary}
+            style={styles.searchInput}
+          />
+          {query ? (
+            <TouchableOpacity onPress={() => setQuery('')} hitSlop={8}>
+              <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.filterRow}
+          contentContainerStyle={styles.filterContent}
+        >
+          {DREAM_TYPES.map((item) => {
+            const active = dreamType === item.key;
+            return (
+              <TouchableOpacity
+                key={item.key}
+                activeOpacity={0.8}
+                onPress={() => setDreamType(item.key)}
+                style={[styles.chip, active && styles.chipActive]}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+
+          {SUPPORT_TYPES.filter((s) => s.key !== 'all').map((item) => {
+            const active = supportType === item.key;
+            return (
+              <TouchableOpacity
+                key={item.key}
+                activeOpacity={0.8}
+                onPress={() => setSupportType(active ? 'all' : item.key)}
+                style={[styles.chip, active && styles.chipAccent]}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+
+        <View style={styles.summaryRow}>
+          <Text style={styles.summaryText}>{visibleWishes.length} hayal listeleniyor</Text>
+          {hasActiveFilters ? (
+            <TouchableOpacity onPress={resetFilters} hitSlop={6}>
+              <Text style={styles.clearText}>Filtreleri Temizle</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
       </View>
-
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.filterRow}
-        contentContainerStyle={styles.filterContent}
-      >
-        {DREAM_TYPES.map((item) => {
-          const active = dreamType === item.key;
-          return (
-            <TouchableOpacity
-              key={item.key}
-              onPress={() => setDreamType(item.key)}
-              style={[styles.chip, active && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                {item.label}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-
-        {SUPPORT_TYPES.filter((s) => s.key !== 'all').map((item) => {
-          const active = supportType === item.key;
-          return (
-            <TouchableOpacity
-              key={item.key}
-              onPress={() => setSupportType(active ? 'all' : item.key)}
-              style={[styles.chip, active && styles.chipAccent]}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                {item.label}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
 
       {dbError ? (
         <View style={styles.bannerWrap}>
@@ -132,6 +145,7 @@ export default function VolunteerFeedScreen({ navigation }) {
           data={visibleWishes}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -171,12 +185,15 @@ const createStyles = (colors) =>
       flex: 1,
       backgroundColor: colors.background,
     },
+    topSection: {
+      paddingTop: SPACING.md,
+      paddingBottom: SPACING.xs,
+    },
     searchBox: {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: colors.surface,
       marginHorizontal: SPACING.md,
-      marginTop: SPACING.md,
       paddingHorizontal: 14,
       borderRadius: RADIUS.md,
       borderWidth: 1,
@@ -192,17 +209,18 @@ const createStyles = (colors) =>
       color: colors.text,
     },
     filterRow: {
-      maxHeight: 50,
-      marginTop: SPACING.sm,
+      flexGrow: 0,
+      marginTop: SPACING.sm + 2,
     },
     filterContent: {
       paddingHorizontal: SPACING.md,
+      paddingVertical: 2,
       alignItems: 'center',
       gap: 8,
     },
     chip: {
       paddingHorizontal: 14,
-      paddingVertical: 7,
+      paddingVertical: 8,
       borderRadius: RADIUS.full,
       backgroundColor: colors.surface,
       borderWidth: 1,
@@ -224,9 +242,27 @@ const createStyles = (colors) =>
     chipTextActive: {
       color: colors.white,
     },
+    summaryRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: SPACING.md + 2,
+      marginTop: SPACING.sm + 2,
+    },
+    summaryText: {
+      fontSize: 12.5,
+      fontFamily: FONTS.medium,
+      color: colors.textSecondary,
+    },
+    clearText: {
+      fontSize: 12.5,
+      fontFamily: FONTS.bold,
+      color: colors.primary,
+    },
     listContent: {
-      padding: SPACING.md,
-      paddingBottom: SPACING.xl,
+      paddingHorizontal: SPACING.md,
+      paddingTop: SPACING.sm,
+      paddingBottom: SPACING.xl + 8,
     },
     bannerWrap: {
       paddingHorizontal: SPACING.md,

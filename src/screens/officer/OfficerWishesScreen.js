@@ -12,7 +12,7 @@ import EmptyState from '../../components/EmptyState';
 import CameraCaptureModal from '../../components/CameraCaptureModal';
 
 export default function OfficerWishesScreen() {
-  const { wishes, supports, approveSupport, markWishFulfilled } = useWishes();
+  const { wishes, supports, approveSupport, rejectSupport, markWishFulfilled } = useWishes();
   const { isDark } = useTheme();
   const styles = useThemedStyles(createStyles);
 
@@ -60,14 +60,25 @@ export default function OfficerWishesScreen() {
                       </Text>
                       <Text style={styles.supportMsg}>{s.message}</Text>
                       {s.status === 'pending' ? (
-                        <AppButton
-                          title="Desteği Onayla"
-                          onPress={() => {
-                            approveSupport(s.id);
-                            Alert.alert('Onaylandı', 'Gönüllü desteği onaylandı.');
-                          }}
-                          style={{ marginTop: 8, paddingVertical: 10 }}
-                        />
+                        <View style={styles.supportActionsRow}>
+                          <AppButton
+                            title="Onayla"
+                            onPress={() => {
+                              approveSupport(s.id);
+                              Alert.alert('Onaylandı', 'Gönüllü desteği onaylandı.');
+                            }}
+                            style={{ flex: 1, paddingVertical: 10 }}
+                          />
+                          <AppButton
+                            title="Reddet"
+                            variant="outline"
+                            onPress={() => {
+                              rejectSupport(s.id);
+                              Alert.alert('Reddedildi', 'Destek talebi reddedildi; hayal tekrar açıldı.');
+                            }}
+                            style={{ flex: 1, paddingVertical: 10 }}
+                          />
+                        </View>
                       ) : null}
                     </View>
                   ))}
@@ -207,6 +218,12 @@ const createStyles = (colors) =>
       fontFamily: FONTS.regular,
       color: colors.textSecondary,
       marginTop: 2,
+      lineHeight: 19,
+    },
+    supportActionsRow: {
+      flexDirection: 'row',
+      gap: 8,
+      marginTop: 10,
     },
     fulfillBox: {
       marginTop: SPACING.md,

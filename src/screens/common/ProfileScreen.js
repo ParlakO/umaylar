@@ -1,7 +1,6 @@
 // Ortak profil, Koyu/Aydınlık tema seçimi, TR/EN dil seçimi ve rol değiştirme / çıkış ekranı
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { ROLE_LABELS } from '../../constants/options';
@@ -18,11 +17,14 @@ export default function ProfileScreen() {
   const styles = useThemedStyles(createStyles);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container}>
+    <View style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.card}>
           <View style={styles.avatar}>
-            <Ionicons name="person" size={34} color={colors.primary} />
+            <Ionicons name="person" size={32} color={colors.primary} />
           </View>
           <Text style={styles.name}>{user?.name}</Text>
           <Badge
@@ -31,21 +33,32 @@ export default function ProfileScreen() {
           />
 
           <View style={styles.infoList}>
-            <Text style={styles.infoRow}>
-              {t('emailLabel')}: {user?.email}
-            </Text>
-            <Text style={styles.infoRow}>
-              {t('cityLabel')}: {user?.city}
-            </Text>
-            {user?.institution ? (
-              <Text style={styles.infoRow}>
-                {t('institutionLabel')}: {user.institution}
+            <View style={styles.infoItem}>
+              <Ionicons name="mail-outline" size={16} color={colors.primary} />
+              <Text style={styles.infoLabel}>{t('emailLabel')}</Text>
+              <Text style={styles.infoValue} numberOfLines={1}>
+                {user?.email}
               </Text>
+            </View>
+            <View style={styles.infoItem}>
+              <Ionicons name="location-outline" size={16} color={colors.primary} />
+              <Text style={styles.infoLabel}>{t('cityLabel')}</Text>
+              <Text style={styles.infoValue} numberOfLines={1}>
+                {user?.city}
+              </Text>
+            </View>
+            {user?.institution ? (
+              <View style={styles.infoItem}>
+                <Ionicons name="business-outline" size={16} color={colors.primary} />
+                <Text style={styles.infoLabel}>{t('institutionLabel')}</Text>
+                <Text style={styles.infoValue} numberOfLines={2}>
+                  {user.institution}
+                </Text>
+              </View>
             ) : null}
           </View>
         </View>
 
-        {/* Aydınlık / Koyu Tema Ayarı */}
         <View style={styles.settingCard}>
           <Text style={styles.settingTitle}>{t('themeTitle')}</Text>
           <Text style={styles.settingDesc}>{t('themeDesc')}</Text>
@@ -78,7 +91,6 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* TR / EN Dil Seçeneği */}
         <View style={styles.settingCard}>
           <Text style={styles.settingTitle}>{t('languageTitle')}</Text>
           <Text style={styles.settingDesc}>{t('languageDesc')}</Text>
@@ -107,25 +119,28 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.infoBox}>
-          <Text style={styles.infoBoxTitle}>{t('safetyTitle')}</Text>
+          <View style={styles.infoBoxHeader}>
+            <Ionicons name="shield-checkmark-outline" size={17} color={colors.primary} />
+            <Text style={styles.infoBoxTitle}>{t('safetyTitle')}</Text>
+          </View>
           <Text style={styles.infoBoxText}>{t('safetyBody')}</Text>
         </View>
 
         <AppButton title={t('logoutBtn')} variant="outline" onPress={logout} />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const createStyles = (colors) =>
   StyleSheet.create({
-    safeArea: {
+    container: {
       flex: 1,
       backgroundColor: colors.background,
     },
-    container: {
-      padding: SPACING.lg,
-      paddingBottom: SPACING.xl,
+    scrollContent: {
+      padding: SPACING.md,
+      paddingBottom: SPACING.xl + 8,
     },
     card: {
       backgroundColor: colors.surface,
@@ -138,8 +153,8 @@ const createStyles = (colors) =>
       ...SHADOWS.sm,
     },
     avatar: {
-      width: 72,
-      height: 72,
+      width: 68,
+      height: 68,
       borderRadius: RADIUS.full,
       backgroundColor: colors.primaryLight,
       alignItems: 'center',
@@ -155,26 +170,39 @@ const createStyles = (colors) =>
       width: '100%',
       marginTop: SPACING.md,
       borderTopWidth: 1,
-      borderTopColor: colors.border,
+      borderTopColor: colors.borderLight,
       paddingTop: SPACING.md,
-      gap: 6,
+      gap: 10,
     },
-    infoRow: {
-      fontSize: 14,
-      fontFamily: FONTS.regular,
+    infoItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    infoLabel: {
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
       color: colors.textSecondary,
+      width: 64,
+    },
+    infoValue: {
+      flex: 1,
+      fontSize: 13.5,
+      fontFamily: FONTS.medium,
+      color: colors.text,
+      textAlign: 'right',
     },
     settingCard: {
       backgroundColor: colors.surface,
       borderRadius: RADIUS.lg,
-      padding: SPACING.md,
+      padding: SPACING.md + 2,
       borderWidth: 1,
       borderColor: colors.borderLight,
       marginBottom: SPACING.md,
       ...SHADOWS.sm,
     },
     settingTitle: {
-      fontSize: 14,
+      fontSize: 15,
       fontFamily: FONTS.bold,
       color: colors.text,
       marginBottom: 4,
@@ -183,11 +211,12 @@ const createStyles = (colors) =>
       fontSize: 13,
       fontFamily: FONTS.regular,
       color: colors.textSecondary,
-      marginBottom: SPACING.sm,
+      marginBottom: SPACING.sm + 4,
+      lineHeight: 18,
     },
     toggleRow: {
       flexDirection: 'row',
-      gap: 8,
+      gap: 10,
     },
     toggleBtn: {
       flex: 1,
@@ -195,7 +224,7 @@ const createStyles = (colors) =>
       justifyContent: 'center',
       alignItems: 'center',
       gap: 6,
-      paddingVertical: 10,
+      paddingVertical: 11,
       borderRadius: RADIUS.md,
       borderWidth: 1,
       borderColor: colors.border,
@@ -206,7 +235,7 @@ const createStyles = (colors) =>
       borderColor: colors.primary,
     },
     toggleBtnText: {
-      fontSize: 13,
+      fontSize: 13.5,
       fontFamily: FONTS.bold,
       color: colors.textSecondary,
     },
@@ -215,15 +244,22 @@ const createStyles = (colors) =>
     },
     infoBox: {
       backgroundColor: colors.primaryLight,
-      borderRadius: RADIUS.md,
+      borderRadius: RADIUS.lg,
       padding: SPACING.md,
       marginBottom: SPACING.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    infoBoxHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginBottom: 4,
     },
     infoBoxTitle: {
       fontSize: 14,
       fontFamily: FONTS.bold,
       color: colors.primaryDark,
-      marginBottom: 4,
     },
     infoBoxText: {
       fontSize: 13,

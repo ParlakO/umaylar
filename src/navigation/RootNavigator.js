@@ -29,17 +29,23 @@ const Tab = createBottomTabNavigator();
 function useTabScreenOptions(iconMap) {
   const { colors } = useTheme();
   return ({ route }) => ({
-    headerStyle: { backgroundColor: colors.surface },
+    headerStyle: {
+      backgroundColor: colors.surface,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.borderLight,
+    },
     headerTintColor: colors.text,
     headerShadowVisible: false,
     headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
     tabBarStyle: {
       backgroundColor: colors.surface,
+      borderTopWidth: 1,
       borderTopColor: colors.borderLight,
+      paddingTop: 4,
     },
     tabBarActiveTintColor: colors.primary,
     tabBarInactiveTintColor: colors.textSecondary,
-    tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
+    tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11, marginBottom: 2 },
     tabBarIcon: ({ color, size }) => (
       <Ionicons name={iconMap[route.name] || 'ellipse-outline'} size={size} color={color} />
     ),

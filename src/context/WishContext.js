@@ -14,6 +14,7 @@ import {
   initDatabase,
   insertSupportRecord,
   insertWishRecord,
+  rejectSupportRecord,
   updateSupportStatusRecord,
   updateWishStatusRecord,
 } from '../database/db';
@@ -152,6 +153,25 @@ export function WishProvider({ children }) {
     }
   };
 
+  const rejectSupport = async (supportId) => {
+    const targetSupport = supports.find((s) => s.id === supportId);
+    const wishId = targetSupport?.wishId;
+
+    setSupports((prev) =>
+      prev.map((s) => (s.id === supportId ? { ...s, status: 'rejected' } : s))
+    );
+    if (wishId) {
+      setWishes((prev) =>
+        prev.map((w) => (w.id === wishId ? { ...w, status: WISH_STATUS.OPEN } : w))
+      );
+    }
+    try {
+      await rejectSupportRecord(supportId, wishId);
+    } catch (err) {
+      console.warn('Destek red güncellemesi başarısız:', err);
+    }
+  };
+
   const markWishFulfilled = async (wishId, thankYouNote = '', thankYouPhotoUri = '') => {
     const targetWish = wishes.find((w) => w.id === wishId);
     const finalNote =
@@ -197,6 +217,7 @@ export function WishProvider({ children }) {
         rejectWish,
         pledgeSupport,
         approveSupport,
+        rejectSupport,
         markWishFulfilled,
       }}
     >

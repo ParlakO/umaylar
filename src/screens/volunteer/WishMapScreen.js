@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Platform,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
@@ -194,6 +195,8 @@ export default function WishMapScreen() {
   const webViewRef = useRef(null);
   const iframeRef = useRef(null);
   const [selectedKey, setSelectedKey] = useState(null);
+  const { width } = useWindowDimensions();
+  const mapHeight = width >= 768 ? 360 : 275;
 
   const institutionGroups = useMemo(() => {
     const publicWishes = wishes.filter(
@@ -280,7 +283,7 @@ export default function WishMapScreen() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.mapContainer}>
+      <View style={[styles.mapContainer, { height: mapHeight }]}>
         {Platform.OS === 'web' ? (
           <iframe
             ref={iframeRef}
@@ -393,7 +396,6 @@ const createStyles = (colors) =>
       color: colors.primary,
     },
     mapContainer: {
-      height: 330,
       marginHorizontal: SPACING.md,
       marginTop: SPACING.sm + 2,
       marginBottom: SPACING.sm,

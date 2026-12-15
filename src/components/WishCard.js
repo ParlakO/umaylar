@@ -1,4 +1,4 @@
-// W3 (Components & Props) & W6 (TouchableOpacity, View, Text) - Tema uyumlu hayal kartı
+// Hayal kartı — hizalı ikon satırları, taşma korumalı kurum bilgisi ve tema uyumlu pro görünüm
 import React from 'react';
 import { TouchableOpacity, View, Text, Image, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,14 +25,20 @@ export default function WishCard({ wish, onPress }) {
       {wish.photoUri ? (
         <Image source={{ uri: wish.photoUri }} style={styles.photo} resizeMode="cover" />
       ) : null}
+
       <View style={styles.topRow}>
         <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
-        <Text style={styles.cityText}>
-          <Ionicons name="location-outline" size={13} color={colors.textSecondary} /> {wish.city}
-        </Text>
+        <View style={styles.cityRow}>
+          <Ionicons name="location-outline" size={14} color={colors.primary} />
+          <Text style={styles.cityText} numberOfLines={1}>
+            {wish.city}
+          </Text>
+        </View>
       </View>
 
-      <Text style={styles.title}>{wish.title}</Text>
+      <Text style={styles.title} numberOfLines={2}>
+        {wish.title}
+      </Text>
       <Text style={styles.description} numberOfLines={2}>
         {wish.description}
       </Text>
@@ -43,8 +49,18 @@ export default function WishCard({ wish, onPress }) {
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.childText}>{wish.childAlias}</Text>
-        <Text style={styles.institutionText}>{wish.institution}</Text>
+        <View style={styles.footerLeft}>
+          <Ionicons name="person-outline" size={13} color={colors.textSecondary} />
+          <Text style={styles.childText} numberOfLines={1}>
+            {wish.childAlias}
+          </Text>
+        </View>
+        <View style={styles.footerRight}>
+          <Text style={styles.institutionText} numberOfLines={1} ellipsizeMode="tail">
+            {wish.institution}
+          </Text>
+          <Ionicons name="chevron-forward" size={14} color={colors.muted} />
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -63,20 +79,27 @@ const createStyles = (colors) =>
     },
     photo: {
       width: '100%',
-      height: 150,
+      height: 156,
       borderRadius: RADIUS.md,
-      marginBottom: SPACING.sm,
+      marginBottom: SPACING.sm + 2,
       backgroundColor: colors.border,
     },
     topRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: SPACING.sm,
+      gap: 8,
+      marginBottom: SPACING.sm + 2,
+    },
+    cityRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      flexShrink: 1,
     },
     cityText: {
       fontSize: 13,
-      fontFamily: FONTS.medium,
+      fontFamily: FONTS.semiBold,
       color: colors.textSecondary,
     },
     title: {
@@ -91,20 +114,35 @@ const createStyles = (colors) =>
       fontFamily: FONTS.regular,
       color: colors.textSecondary,
       lineHeight: 21,
-      marginBottom: SPACING.sm + 2,
+      marginBottom: SPACING.sm + 4,
     },
     metaRow: {
       flexDirection: 'row',
       gap: 8,
-      marginBottom: SPACING.sm + 2,
+      marginBottom: SPACING.sm + 4,
       flexWrap: 'wrap',
     },
     footer: {
       flexDirection: 'row',
+      alignItems: 'center',
       justifyContent: 'space-between',
+      gap: 10,
       borderTopWidth: 1,
       borderTopColor: colors.borderLight,
-      paddingTop: SPACING.sm,
+      paddingTop: SPACING.sm + 2,
+    },
+    footerLeft: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      flexShrink: 0,
+    },
+    footerRight: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      gap: 4,
     },
     childText: {
       fontSize: 13,
@@ -112,8 +150,10 @@ const createStyles = (colors) =>
       color: colors.text,
     },
     institutionText: {
-      fontSize: 13,
-      fontFamily: FONTS.regular,
+      flexShrink: 1,
+      fontSize: 12.5,
+      fontFamily: FONTS.medium,
       color: colors.textSecondary,
+      textAlign: 'right',
     },
   });
