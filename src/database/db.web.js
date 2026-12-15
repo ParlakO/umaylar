@@ -22,6 +22,17 @@ async function writeJson(key, value) {
   }
 }
 
+function mergeWishes(existingList, seedList) {
+  const seedById = new Map(seedList.map((item) => [item.id, item]));
+  const updated = existingList.map((item) => {
+    const seed = seedById.get(item.id);
+    return seed ? { ...item, institution: seed.institution } : item;
+  });
+  const existingIds = new Set(updated.map((item) => item.id));
+  const missing = seedList.filter((item) => !existingIds.has(item.id));
+  return [...updated, ...missing];
+}
+
 function mergeById(existingList, seedList) {
   const existingIds = new Set(existingList.map((item) => item.id));
   const missing = seedList.filter((item) => !existingIds.has(item.id));
@@ -33,10 +44,7 @@ export async function initDatabase() {
   if (!Array.isArray(existingWishes)) {
     await writeJson(WISHES_KEY, INITIAL_WISHES);
   } else {
-    const mergedWishes = mergeById(existingWishes, INITIAL_WISHES);
-    if (mergedWishes.length !== existingWishes.length) {
-      await writeJson(WISHES_KEY, mergedWishes);
-    }
+    await writeJson(WISHES_KEY, mergeWishes(existingWishes, INITIAL_WISHES));
   }
 
   const existingSupports = await readJson(SUPPORTS_KEY, null);

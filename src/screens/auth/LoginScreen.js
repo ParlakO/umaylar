@@ -13,7 +13,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { ROLES } from '../../constants/options';
-import { DEMO_USERS } from '../../data/mockData';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme, useThemedStyles } from '../../context/ThemeContext';
@@ -32,17 +31,7 @@ export default function LoginScreen() {
   const isWide = width >= 900;
 
   const [selectedRole, setSelectedRole] = useState(ROLES.VOLUNTEER);
-  const [selectedUserId, setSelectedUserId] = useState('u-volunteer-1');
   const [customName, setCustomName] = useState('');
-
-  const roleUsers = DEMO_USERS.filter((u) => u.role === selectedRole);
-  const activeUser = roleUsers.find((u) => u.id === selectedUserId) || roleUsers[0];
-
-  const handleSelectRole = (role) => {
-    setSelectedRole(role);
-    const first = DEMO_USERS.find((u) => u.role === role);
-    if (first) setSelectedUserId(first.id);
-  };
 
   const ROLE_OPTIONS = [
     {
@@ -72,7 +61,7 @@ export default function LoginScreen() {
     ROLE_OPTIONS.find((item) => item.role === selectedRole) || ROLE_OPTIONS[0];
 
   const handleContinue = () => {
-    loginAsRole(selectedRole, customName, activeUser?.id || null);
+    loginAsRole(selectedRole, customName);
   };
 
   const heroBlock = (
@@ -139,7 +128,7 @@ export default function LoginScreen() {
               <TouchableOpacity
                 key={item.role}
                 activeOpacity={0.85}
-                onPress={() => handleSelectRole(item.role)}
+                onPress={() => setSelectedRole(item.role)}
                 accessibilityRole="radio"
                 accessibilityLabel={item.title}
                 accessibilityState={{ selected: active }}
@@ -161,42 +150,6 @@ export default function LoginScreen() {
         <View style={styles.roleDescBox}>
           <Text style={styles.roleDescTitle}>{activeRoleMeta.title}</Text>
           <Text style={styles.roleDescText}>{activeRoleMeta.desc}</Text>
-        </View>
-
-        <View style={styles.accountPickerBlock}>
-          <Text style={styles.accountPickerLabel}>
-            {language === 'tr'
-              ? `Kişi Seçin (${roleUsers.length} hesap)`
-              : `Choose Account (${roleUsers.length})`}
-          </Text>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.accountChipsRow}
-          >
-            {roleUsers.map((person) => {
-              const isSelected = activeUser?.id === person.id;
-              return (
-                <TouchableOpacity
-                  key={person.id}
-                  activeOpacity={0.85}
-                  onPress={() => setSelectedUserId(person.id)}
-                  style={[styles.accountChip, isSelected && styles.accountChipActive]}
-                >
-                  <Text
-                    style={[styles.accountChipName, isSelected && styles.accountChipNameActive]}
-                  >
-                    {person.name}
-                  </Text>
-                  <Text
-                    style={[styles.accountChipMeta, isSelected && styles.accountChipMetaActive]}
-                  >
-                    {person.institution || person.city}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </ScrollView>
         </View>
 
         <AppInput
@@ -434,48 +387,6 @@ const createStyles = (colors) =>
       fontFamily: FONTS.regular,
       color: colors.text,
       lineHeight: 18,
-    },
-    accountPickerBlock: {
-      marginBottom: SPACING.md,
-    },
-    accountPickerLabel: {
-      fontSize: 12.5,
-      fontFamily: FONTS.semiBold,
-      color: colors.textSecondary,
-      marginBottom: 6,
-    },
-    accountChipsRow: {
-      gap: 8,
-      paddingVertical: 2,
-    },
-    accountChip: {
-      paddingHorizontal: 12,
-      paddingVertical: 8,
-      borderRadius: RADIUS.md,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    accountChipActive: {
-      backgroundColor: colors.primaryLight,
-      borderColor: colors.primary,
-    },
-    accountChipName: {
-      fontSize: 12.5,
-      fontFamily: FONTS.bold,
-      color: colors.text,
-    },
-    accountChipNameActive: {
-      color: colors.primaryDark,
-    },
-    accountChipMeta: {
-      fontSize: 11,
-      fontFamily: FONTS.regular,
-      color: colors.textSecondary,
-      marginTop: 1,
-    },
-    accountChipMetaActive: {
-      color: colors.primary,
     },
     privacyNote: {
       fontSize: 12,

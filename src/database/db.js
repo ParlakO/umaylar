@@ -107,6 +107,10 @@ export async function initDatabase() {
       'INSERT OR IGNORE INTO users (id, name, email, role, institution, city) VALUES (?, ?, ?, ?, ?, ?);',
       [user.id, user.name, user.email, user.role, user.institution || '', user.city || '']
     );
+    await db.runAsync(
+      'UPDATE users SET institution = ?, city = ? WHERE id = ?;',
+      [user.institution || '', user.city || '', user.id]
+    );
   }
 
   for (const wish of INITIAL_WISHES) {
@@ -129,6 +133,11 @@ export async function initDatabase() {
         wish.createdAt,
         wish.thankYouNote || '',
       ]
+    );
+    // Gerçek Çocuk Evleri Sitesi isimlerini mevcut seed kayıtlarında da güncelle
+    await db.runAsync(
+      'UPDATE wishes SET institution = ? WHERE id = ?;',
+      [wish.institution, wish.id]
     );
   }
 
