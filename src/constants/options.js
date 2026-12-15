@@ -1,4 +1,4 @@
-// W2: Uygulama genelinde kullanılan sabitler ve etiket eşleştirmeleri
+// W2: Uygulama genelinde kullanılan sabitler ve kırmızı tema uyumlu etiket eşleştirmeleri
 
 export const ROLES = {
   VOLUNTEER: 'volunteer',
@@ -37,25 +37,44 @@ export const STATUS_META = {
     label: 'Admin Onayı Bekliyor',
     color: '#B45309',
     bg: '#FEF3C7',
+    darkColor: '#FBBF24',
+    darkBg: '#3A280A',
   },
   [WISH_STATUS.OPEN]: {
     label: 'Destek Bekliyor',
-    color: '#1F6E6C',
-    bg: '#E6F4F3',
+    color: '#C81E2B',
+    bg: '#FDECEE',
+    darkColor: '#FB7185',
+    darkBg: '#3B151D',
   },
   [WISH_STATUS.CLAIMED]: {
     label: 'Gönüllü Üstlendi',
-    color: '#1D4ED8',
-    bg: '#DBEAFE',
+    color: '#9F1239',
+    bg: '#FFE4E6',
+    darkColor: '#FDA4AF',
+    darkBg: '#451A24',
   },
   [WISH_STATUS.FULFILLED]: {
     label: 'Gerçekleşti',
     color: '#15803D',
     bg: '#DCFCE7',
+    darkColor: '#4ADE80',
+    darkBg: '#123120',
   },
   [WISH_STATUS.REJECTED]: {
     label: 'Reddedildi',
     color: '#DC2626',
     bg: '#FEE2E2',
+    darkColor: '#F87171',
+    darkBg: '#451218',
   },
 };
+
+export function getStatusMeta(status, isDark = false) {
+  const meta = STATUS_META[status] || STATUS_META[WISH_STATUS.OPEN];
+  return {
+    label: meta.label,
+    color: isDark ? meta.darkColor : meta.color,
+    bg: isDark ? meta.darkBg : meta.bg,
+  };
+}

@@ -11,9 +11,10 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, SPACING } from '../../constants/theme';
+import { FONTS, RADIUS, SPACING } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
 import { validateWishFormFields } from '../../utils/validators';
 import { fetchTurkishCities } from '../../services/locationApi';
 import AppInput from '../../components/AppInput';
@@ -24,6 +25,8 @@ import CameraCaptureModal from '../../components/CameraCaptureModal';
 export default function AddWishScreen({ navigation }) {
   const { user } = useAuth();
   const { addWish } = useWishes();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -36,7 +39,6 @@ export default function AddWishScreen({ navigation }) {
   const [cameraOpen, setCameraOpen] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // W8: Açık API üzerinden şehir listesi, yüklenme ve hata/çevrimdışı durumları
   const [cities, setCities] = useState([]);
   const [citiesLoading, setCitiesLoading] = useState(true);
   const [citiesError, setCitiesError] = useState(null);
@@ -195,12 +197,10 @@ export default function AddWishScreen({ navigation }) {
       <View style={styles.cityApiBox}>
         <View style={styles.cityApiHeader}>
           <View style={styles.cityApiTitleRow}>
-            <Ionicons name="location-outline" size={16} color={COLORS.primary} />
+            <Ionicons name="location-outline" size={16} color={colors.primary} />
             <Text style={styles.cityApiTitle}>Şehir Önerileri (Canlı API)</Text>
           </View>
-          {citiesLoading ? (
-            <ActivityIndicator size="small" color={COLORS.primary} />
-          ) : null}
+          {citiesLoading ? <ActivityIndicator size="small" color={colors.primary} /> : null}
         </View>
 
         {citiesLoading ? (
@@ -220,7 +220,8 @@ export default function AddWishScreen({ navigation }) {
             contentContainerStyle={styles.cityChips}
           >
             {filteredCities.map((item) => {
-              const selected = city.trim().toLocaleLowerCase('tr') === item.name.toLocaleLowerCase('tr');
+              const selected =
+                city.trim().toLocaleLowerCase('tr') === item.name.toLocaleLowerCase('tr');
               return (
                 <TouchableOpacity
                   key={item.id}
@@ -320,127 +321,128 @@ export default function AddWishScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  content: {
-    padding: SPACING.md,
-    paddingBottom: SPACING.xl,
-  },
-  privacyBanner: {
-    backgroundColor: COLORS.warningBg,
-    borderRadius: RADIUS.md,
-    padding: SPACING.sm,
-    marginBottom: SPACING.md,
-  },
-  privacyText: {
-    fontSize: 13,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.warning,
-    lineHeight: 18,
-  },
-  row: {
-    flexDirection: 'row',
-  },
-  cityApiBox: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.md,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    padding: SPACING.sm + 2,
-    marginBottom: SPACING.md,
-  },
-  cityApiHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 6,
-  },
-  cityApiTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  cityApiTitle: {
-    fontSize: 12,
-    fontFamily: FONTS.bold,
-    color: COLORS.primary,
-  },
-  loadingText: {
-    fontSize: 12,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-  },
-  cityChips: {
-    gap: 8,
-    paddingVertical: 2,
-  },
-  cityChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-    backgroundColor: COLORS.background,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  cityChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  cityChipText: {
-    fontSize: 13,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-  },
-  cityChipTextActive: {
-    color: COLORS.white,
-  },
-  selectorLabel: {
-    fontSize: 14,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-    marginBottom: 6,
-  },
-  selectorRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: SPACING.md,
-  },
-  optionBtn: {
-    flex: 1,
-    paddingVertical: 12,
-    borderRadius: RADIUS.md,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.surface,
-    alignItems: 'center',
-  },
-  optionBtnActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  optionText: {
-    fontSize: 14,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.textSecondary,
-  },
-  optionTextActive: {
-    color: COLORS.white,
-  },
-  photoBox: {
-    marginBottom: SPACING.md,
-  },
-  photoPreview: {
-    width: '100%',
-    height: 160,
-    borderRadius: RADIUS.md,
-    marginBottom: SPACING.sm,
-    backgroundColor: COLORS.border,
-  },
-  photoActions: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      padding: SPACING.md,
+      paddingBottom: SPACING.xl,
+    },
+    privacyBanner: {
+      backgroundColor: colors.warningBg,
+      borderRadius: RADIUS.md,
+      padding: SPACING.sm,
+      marginBottom: SPACING.md,
+    },
+    privacyText: {
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
+      color: colors.warning,
+      lineHeight: 18,
+    },
+    row: {
+      flexDirection: 'row',
+    },
+    cityApiBox: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: SPACING.sm + 2,
+      marginBottom: SPACING.md,
+    },
+    cityApiHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: 6,
+    },
+    cityApiTitleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
+    cityApiTitle: {
+      fontSize: 12,
+      fontFamily: FONTS.bold,
+      color: colors.primary,
+    },
+    loadingText: {
+      fontSize: 12,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+    },
+    cityChips: {
+      gap: 8,
+      paddingVertical: 2,
+    },
+    cityChip: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: RADIUS.full,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    cityChipActive: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    cityChipText: {
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
+      color: colors.text,
+    },
+    cityChipTextActive: {
+      color: colors.white,
+    },
+    selectorLabel: {
+      fontSize: 14,
+      fontFamily: FONTS.semiBold,
+      color: colors.text,
+      marginBottom: 6,
+    },
+    selectorRow: {
+      flexDirection: 'row',
+      gap: 8,
+      marginBottom: SPACING.md,
+    },
+    optionBtn: {
+      flex: 1,
+      paddingVertical: 12,
+      borderRadius: RADIUS.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      alignItems: 'center',
+    },
+    optionBtnActive: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    optionText: {
+      fontSize: 14,
+      fontFamily: FONTS.semiBold,
+      color: colors.textSecondary,
+    },
+    optionTextActive: {
+      color: colors.white,
+    },
+    photoBox: {
+      marginBottom: SPACING.md,
+    },
+    photoPreview: {
+      width: '100%',
+      height: 160,
+      borderRadius: RADIUS.md,
+      marginBottom: SPACING.sm,
+      backgroundColor: colors.border,
+    },
+    photoActions: {
+      flexDirection: 'row',
+      gap: 8,
+    },
+  });

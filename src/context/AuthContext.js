@@ -35,8 +35,10 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  const loginAsRole = async (role, customName = '') => {
-    const matched = DEMO_USERS.find((u) => u.role === role);
+  const loginAsRole = async (role, customName = '', userId = null) => {
+    const matched =
+      (userId && DEMO_USERS.find((u) => u.id === userId && u.role === role)) ||
+      DEMO_USERS.find((u) => u.role === role);
     if (!matched) return;
 
     const nextUser = {

@@ -1,12 +1,17 @@
-// W3 (Props) & W4 (StyleSheet) - Durum ve kategori etiketi
+// W3 (Props) & W4 (StyleSheet) - Tema uyumlu durum ve kategori etiketi
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, FONTS, RADIUS } from '../constants/theme';
+import { FONTS, RADIUS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
-export default function Badge({ label, color = COLORS.primary, bg = COLORS.primaryLight, style }) {
+export default function Badge({ label, color, bg, style }) {
+  const { colors } = useTheme();
+  const resolvedColor = color || colors.primary;
+  const resolvedBg = bg || colors.primaryLight;
+
   return (
-    <View style={[styles.badge, { backgroundColor: bg }, style]}>
-      <Text style={[styles.text, { color }]}>{label}</Text>
+    <View style={[styles.badge, { backgroundColor: resolvedBg }, style]}>
+      <Text style={[styles.text, { color: resolvedColor }]}>{label}</Text>
     </View>
   );
 }

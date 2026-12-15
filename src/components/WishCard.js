@@ -1,13 +1,16 @@
-// W3 (Components & Props) & W6 (TouchableOpacity, View, Text) - Hayal kartı
+// W3 (Components & Props) & W6 (TouchableOpacity, View, Text) - Tema uyumlu hayal kartı
 import React from 'react';
 import { TouchableOpacity, View, Text, Image, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
-import { STATUS_META } from '../constants/options';
+import { FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { getStatusMeta } from '../constants/options';
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
 import Badge from './Badge';
 
 export default function WishCard({ wish, onPress }) {
-  const statusInfo = STATUS_META[wish.status] || STATUS_META.open;
+  const { colors, isDark } = useTheme();
+  const styles = useThemedStyles(createStyles);
+  const statusInfo = getStatusMeta(wish.status, isDark);
   const dreamLabel = wish.dreamType === 'item' ? 'Eşya Hayali' : 'Deneyim Hayali';
   const supportLabel = wish.supportType === 'material' ? 'Maddi Destek' : 'Manevi Destek';
 
@@ -25,7 +28,7 @@ export default function WishCard({ wish, onPress }) {
       <View style={styles.topRow}>
         <Badge label={statusInfo.label} color={statusInfo.color} bg={statusInfo.bg} />
         <Text style={styles.cityText}>
-          <Ionicons name="location-outline" size={13} color={COLORS.textSecondary} /> {wish.city}
+          <Ionicons name="location-outline" size={13} color={colors.textSecondary} /> {wish.city}
         </Text>
       </View>
 
@@ -35,8 +38,8 @@ export default function WishCard({ wish, onPress }) {
       </Text>
 
       <View style={styles.metaRow}>
-        <Badge label={dreamLabel} color={COLORS.accent} bg={COLORS.accentLight} />
-        <Badge label={supportLabel} color={COLORS.primary} bg={COLORS.primaryLight} />
+        <Badge label={dreamLabel} color={colors.accent} bg={colors.accentLight} />
+        <Badge label={supportLabel} color={colors.primary} bg={colors.primaryLight} />
       </View>
 
       <View style={styles.footer}>
@@ -47,69 +50,70 @@ export default function WishCard({ wish, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md + 2,
-    marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    ...SHADOWS.sm,
-  },
-  photo: {
-    width: '100%',
-    height: 150,
-    borderRadius: RADIUS.md,
-    marginBottom: SPACING.sm,
-    backgroundColor: COLORS.border,
-  },
-  topRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: SPACING.sm,
-  },
-  cityText: {
-    fontSize: 13,
-    fontFamily: FONTS.medium,
-    color: COLORS.textSecondary,
-  },
-  title: {
-    fontSize: 17,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-    lineHeight: 23,
-    marginBottom: 6,
-  },
-  description: {
-    fontSize: 14,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-    lineHeight: 21,
-    marginBottom: SPACING.sm + 2,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: SPACING.sm + 2,
-    flexWrap: 'wrap',
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderLight,
-    paddingTop: SPACING.sm,
-  },
-  childText: {
-    fontSize: 13,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-  },
-  institutionText: {
-    fontSize: 13,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md + 2,
+      marginBottom: SPACING.md,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      ...SHADOWS.sm,
+    },
+    photo: {
+      width: '100%',
+      height: 150,
+      borderRadius: RADIUS.md,
+      marginBottom: SPACING.sm,
+      backgroundColor: colors.border,
+    },
+    topRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: SPACING.sm,
+    },
+    cityText: {
+      fontSize: 13,
+      fontFamily: FONTS.medium,
+      color: colors.textSecondary,
+    },
+    title: {
+      fontSize: 17,
+      fontFamily: FONTS.bold,
+      color: colors.text,
+      lineHeight: 23,
+      marginBottom: 6,
+    },
+    description: {
+      fontSize: 14,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+      lineHeight: 21,
+      marginBottom: SPACING.sm + 2,
+    },
+    metaRow: {
+      flexDirection: 'row',
+      gap: 8,
+      marginBottom: SPACING.sm + 2,
+      flexWrap: 'wrap',
+    },
+    footer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      borderTopWidth: 1,
+      borderTopColor: colors.borderLight,
+      paddingTop: SPACING.sm,
+    },
+    childText: {
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
+      color: colors.text,
+    },
+    institutionText: {
+      fontSize: 13,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+    },
+  });

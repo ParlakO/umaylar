@@ -101,62 +101,53 @@ export async function initDatabase() {
     // Sütun zaten varsa yoksay
   }
 
-  // İlk açılışta tablolar boşsa örnek başlangıç (seed) verilerini ekle
-  const existingUsers = await db.getFirstAsync('SELECT COUNT(*) as count FROM users;');
-  if (!existingUsers || existingUsers.count === 0) {
-    for (const user of DEMO_USERS) {
-      await db.runAsync(
-        'INSERT INTO users (id, name, email, role, institution, city) VALUES (?, ?, ?, ?, ?, ?);',
-        [user.id, user.name, user.email, user.role, user.institution || '', user.city || '']
-      );
-    }
+  // Eksik başlangıç (seed) kayıtlarını mevcut kullanıcı verilerini silmeden ekle
+  for (const user of DEMO_USERS) {
+    await db.runAsync(
+      'INSERT OR IGNORE INTO users (id, name, email, role, institution, city) VALUES (?, ?, ?, ?, ?, ?);',
+      [user.id, user.name, user.email, user.role, user.institution || '', user.city || '']
+    );
   }
 
-  const existingWishes = await db.getFirstAsync('SELECT COUNT(*) as count FROM wishes;');
-  if (!existingWishes || existingWishes.count === 0) {
-    for (const wish of INITIAL_WISHES) {
-      await db.runAsync(
-        `INSERT INTO wishes
-          (id, title, description, child_alias, child_age, dream_type, support_type, city, institution, officer_id, status, created_at, thank_you_note)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-        [
-          wish.id,
-          wish.title,
-          wish.description,
-          wish.childAlias,
-          wish.childAge,
-          wish.dreamType,
-          wish.supportType,
-          wish.city,
-          wish.institution,
-          wish.officerId,
-          wish.status,
-          wish.createdAt,
-          wish.thankYouNote || '',
-        ]
-      );
-    }
+  for (const wish of INITIAL_WISHES) {
+    await db.runAsync(
+      `INSERT OR IGNORE INTO wishes
+        (id, title, description, child_alias, child_age, dream_type, support_type, city, institution, officer_id, status, created_at, thank_you_note)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+      [
+        wish.id,
+        wish.title,
+        wish.description,
+        wish.childAlias,
+        wish.childAge,
+        wish.dreamType,
+        wish.supportType,
+        wish.city,
+        wish.institution,
+        wish.officerId,
+        wish.status,
+        wish.createdAt,
+        wish.thankYouNote || '',
+      ]
+    );
   }
 
-  const existingSupports = await db.getFirstAsync('SELECT COUNT(*) as count FROM supports;');
-  if (!existingSupports || existingSupports.count === 0) {
-    for (const sup of INITIAL_SUPPORTS) {
-      await db.runAsync(
-        `INSERT INTO supports
-          (id, wish_id, volunteer_id, volunteer_name, message, contact_note, status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
-        [
-          sup.id,
-          sup.wishId,
-          sup.volunteerId,
-          sup.volunteerName,
-          sup.message,
-          sup.contactNote,
-          sup.status,
-          sup.createdAt,
-        ]
-      );
-    }
+  for (const sup of INITIAL_SUPPORTS) {
+    await db.runAsync(
+      `INSERT OR IGNORE INTO supports
+        (id, wish_id, volunteer_id, volunteer_name, message, contact_note, status, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
+      [
+        sup.id,
+        sup.wishId,
+        sup.volunteerId,
+        sup.volunteerName,
+        sup.message,
+        sup.contactNote,
+        sup.status,
+        sup.createdAt,
+      ]
+    );
   }
 
   return true;

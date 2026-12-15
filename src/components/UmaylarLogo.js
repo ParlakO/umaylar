@@ -1,9 +1,11 @@
-// UI Redesign: "sparkles" ikonu yerine Umaylar koruyucu kanat / el motifi logosu
+// Umaylar koruyucu kanat / el motifi logosu (kırmızı tema uyumlu)
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { COLORS, RADIUS, SHADOWS } from '../constants/theme';
+import { RADIUS, SHADOWS } from '../constants/theme';
+import { useThemedStyles } from '../context/ThemeContext';
 
 export default function UmaylarLogo({ size = 56, style }) {
+  const styles = useThemedStyles(createStyles);
   const wingW = Math.round(size * 0.42);
   const wingH = Math.round(size * 0.24);
   const core = Math.round(size * 0.2);
@@ -23,7 +25,6 @@ export default function UmaylarLogo({ size = 56, style }) {
         style,
       ]}
     >
-      {/* Sol koruyucu kanat / el kavisi */}
       <View
         style={[
           styles.wingLeft,
@@ -36,7 +37,6 @@ export default function UmaylarLogo({ size = 56, style }) {
           },
         ]}
       />
-      {/* Sağ koruyucu kanat / el kavisi */}
       <View
         style={[
           styles.wingRight,
@@ -49,7 +49,6 @@ export default function UmaylarLogo({ size = 56, style }) {
           },
         ]}
       />
-      {/* Merkez sıcak umut noktası */}
       <View
         style={[
           styles.core,
@@ -65,28 +64,29 @@ export default function UmaylarLogo({ size = 56, style }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    ...SHADOWS.sm,
-  },
-  wingLeft: {
-    position: 'absolute',
-    backgroundColor: COLORS.white,
-    transform: [{ rotate: '28deg' }],
-    opacity: 0.95,
-  },
-  wingRight: {
-    position: 'absolute',
-    backgroundColor: COLORS.white,
-    transform: [{ rotate: '-28deg' }],
-    opacity: 0.95,
-  },
-  core: {
-    position: 'absolute',
-    backgroundColor: COLORS.accent,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'relative',
+      ...SHADOWS.sm,
+    },
+    wingLeft: {
+      position: 'absolute',
+      backgroundColor: colors.white,
+      transform: [{ rotate: '28deg' }],
+      opacity: 0.95,
+    },
+    wingRight: {
+      position: 'absolute',
+      backgroundColor: colors.white,
+      transform: [{ rotate: '-28deg' }],
+      opacity: 0.95,
+    },
+    core: {
+      position: 'absolute',
+      backgroundColor: '#FFE4E8',
+    },
+  });

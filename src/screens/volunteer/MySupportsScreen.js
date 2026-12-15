@@ -1,21 +1,24 @@
-// W3 (List Rendering) & W6 (FlatList) - Gönüllünün üstlendiği destekler
+// W3 (List Rendering) & W6 (FlatList) - Gönüllünün üstlendiği destekler (Tema uyumlu)
 import React from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
-import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
+import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
 import Badge from '../../components/Badge';
 import EmptyState from '../../components/EmptyState';
-
-const SUPPORT_STATUS_META = {
-  pending: { label: 'Yetkili Onayı Bekliyor', color: COLORS.warning, bg: COLORS.warningBg },
-  approved: { label: 'Onaylandı / Süreçte', color: COLORS.info, bg: COLORS.infoBg },
-  completed: { label: 'Gerçekleşti', color: COLORS.success, bg: COLORS.successBg },
-};
 
 export default function MySupportsScreen() {
   const { user } = useAuth();
   const { wishes, supports } = useWishes();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+
+  const supportStatusMeta = {
+    pending: { label: 'Yetkili Onayı Bekliyor', color: colors.warning, bg: colors.warningBg },
+    approved: { label: 'Onaylandı / Süreçte', color: colors.primary, bg: colors.primaryLight },
+    completed: { label: 'Gerçekleşti', color: colors.success, bg: colors.successBg },
+  };
 
   const mySupports = supports.filter((s) => s.volunteerId === user?.id);
 
@@ -27,7 +30,7 @@ export default function MySupportsScreen() {
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => {
           const wish = wishes.find((w) => w.id === item.wishId);
-          const status = SUPPORT_STATUS_META[item.status] || SUPPORT_STATUS_META.pending;
+          const status = supportStatusMeta[item.status] || supportStatusMeta.pending;
 
           return (
             <View style={styles.card}>
@@ -53,46 +56,47 @@ export default function MySupportsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  listContent: {
-    padding: SPACING.md,
-  },
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md,
-    marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    ...SHADOWS.sm,
-  },
-  title: {
-    fontSize: 16,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-    marginTop: SPACING.sm,
-  },
-  institution: {
-    fontSize: 13,
-    fontFamily: FONTS.medium,
-    color: COLORS.textSecondary,
-    marginTop: 2,
-    marginBottom: SPACING.sm,
-  },
-  message: {
-    fontSize: 14,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-    lineHeight: 20,
-    marginBottom: SPACING.sm,
-  },
-  date: {
-    fontSize: 12,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    listContent: {
+      padding: SPACING.md,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md,
+      marginBottom: SPACING.md,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      ...SHADOWS.sm,
+    },
+    title: {
+      fontSize: 16,
+      fontFamily: FONTS.bold,
+      color: colors.text,
+      marginTop: SPACING.sm,
+    },
+    institution: {
+      fontSize: 13,
+      fontFamily: FONTS.medium,
+      color: colors.textSecondary,
+      marginTop: 2,
+      marginBottom: 8,
+    },
+    message: {
+      fontSize: 14,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+      lineHeight: 20,
+      marginBottom: 8,
+    },
+    date: {
+      fontSize: 12,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+    },
+  });

@@ -1,37 +1,66 @@
-// W4 & UI Redesign: Tutarlı renk paleti, tipografi ölçeği, font aileleri ve gölge sabitleri
+// Kırmızı renk paleti (Aydınlık & Koyu Tema), Outfit yazı tipi, tipografi ölçeği ve gölge sabitleri
 import { Platform } from 'react-native';
 
-export const COLORS = {
-  primary: '#1F6E6C',
-  primaryDark: '#144E4C',
-  primaryLight: '#E6F4F3',
-  accent: '#E07A5F',
-  accentLight: '#FDEEE9',
-  background: '#FAF8F5',
+export const LIGHT_COLORS = {
+  primary: '#C81E2B',
+  primaryDark: '#99131F',
+  primaryLight: '#FDECEE',
+  accent: '#E11D48',
+  accentLight: '#FFE4E8',
+  background: '#FFF8F8',
   surface: '#FFFFFF',
-  surfaceSoft: '#F4F1EC',
-  text: '#1E293B',
-  textSecondary: '#64748B',
-  muted: '#94A3B8',
-  border: '#E2E8F0',
-  borderLight: '#EEF2F6',
+  surfaceSoft: '#FBEFEF',
+  text: '#1F1215',
+  textSecondary: '#6B4C52',
+  muted: '#9C7E84',
+  border: '#F0D3D7',
+  borderLight: '#F8E6E9',
   white: '#FFFFFF',
 
   success: '#15803D',
   successBg: '#DCFCE7',
   warning: '#B45309',
   warningBg: '#FEF3C7',
-  info: '#1D4ED8',
-  infoBg: '#DBEAFE',
+  info: '#B91C1C',
+  infoBg: '#FEE2E2',
   danger: '#DC2626',
   dangerBg: '#FEE2E2',
 };
 
+export const DARK_COLORS = {
+  primary: '#F43F5E',
+  primaryDark: '#FB7185',
+  primaryLight: '#3B151D',
+  accent: '#FB7185',
+  accentLight: '#451A24',
+  background: '#140B0D',
+  surface: '#201215',
+  surfaceSoft: '#2B181C',
+  text: '#FDF2F4',
+  textSecondary: '#C8A8AF',
+  muted: '#8F6F76',
+  border: '#44242B',
+  borderLight: '#311A1F',
+  white: '#FFFFFF',
+
+  success: '#4ADE80',
+  successBg: '#123120',
+  warning: '#FBBF24',
+  warningBg: '#3A280A',
+  info: '#FDA4AF',
+  infoBg: '#421620',
+  danger: '#F87171',
+  dangerBg: '#451218',
+};
+
+// Geriye dönük uyumluluk için varsayılan (Aydınlık) renkler
+export const COLORS = LIGHT_COLORS;
+
 export const FONTS = {
-  regular: 'PlusJakartaSans_400Regular',
-  medium: 'PlusJakartaSans_500Medium',
-  semiBold: 'PlusJakartaSans_600SemiBold',
-  bold: 'PlusJakartaSans_700Bold',
+  regular: 'Outfit_400Regular',
+  medium: 'Outfit_500Medium',
+  semiBold: 'Outfit_600SemiBold',
+  bold: 'Outfit_700Bold',
 };
 
 export const TYPOGRAPHY = {
@@ -46,31 +75,31 @@ export const TYPOGRAPHY = {
 
 export const SHADOWS = {
   sm: Platform.select({
-    web: { boxShadow: '0px 2px 8px rgba(15, 23, 42, 0.05)' },
+    web: { boxShadow: '0px 2px 8px rgba(153, 19, 31, 0.08)' },
     default: {
-      shadowColor: '#0F172A',
+      shadowColor: '#450A0A',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.06,
+      shadowOpacity: 0.08,
       shadowRadius: 6,
       elevation: 2,
     },
   }),
   md: Platform.select({
-    web: { boxShadow: '0px 6px 20px rgba(15, 23, 42, 0.08)' },
+    web: { boxShadow: '0px 6px 20px rgba(153, 19, 31, 0.12)' },
     default: {
-      shadowColor: '#0F172A',
+      shadowColor: '#450A0A',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.09,
+      shadowOpacity: 0.12,
       shadowRadius: 12,
       elevation: 4,
     },
   }),
   lg: Platform.select({
-    web: { boxShadow: '0px 12px 32px rgba(15, 23, 42, 0.12)' },
+    web: { boxShadow: '0px 12px 32px rgba(153, 19, 31, 0.16)' },
     default: {
-      shadowColor: '#0F172A',
+      shadowColor: '#450A0A',
       shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.12,
+      shadowOpacity: 0.16,
       shadowRadius: 18,
       elevation: 6,
     },

@@ -1,26 +1,9 @@
-// W8: İnternet yok, hata ve uyarı durumları için ortak bildirim bileşeni
+// W8: İnternet yok, hata ve uyarı durumları için tema uyumlu ortak bildirim bileşeni
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, SPACING } from '../constants/theme';
-
-const VARIANTS = {
-  error: {
-    bg: COLORS.dangerBg,
-    color: COLORS.danger,
-    icon: 'alert-circle-outline',
-  },
-  offline: {
-    bg: COLORS.warningBg,
-    color: COLORS.warning,
-    icon: 'cloud-offline-outline',
-  },
-  info: {
-    bg: COLORS.infoBg,
-    color: COLORS.info,
-    icon: 'information-circle-outline',
-  },
-};
+import { FONTS, RADIUS, SPACING } from '../constants/theme';
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
 
 export default function StatusBanner({
   variant = 'error',
@@ -30,7 +13,28 @@ export default function StatusBanner({
   retryLabel = 'Tekrar Dene',
   style,
 }) {
-  const theme = VARIANTS[variant] || VARIANTS.error;
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+
+  const variants = {
+    error: {
+      bg: colors.dangerBg,
+      color: colors.danger,
+      icon: 'alert-circle-outline',
+    },
+    offline: {
+      bg: colors.warningBg,
+      color: colors.warning,
+      icon: 'cloud-offline-outline',
+    },
+    info: {
+      bg: colors.infoBg,
+      color: colors.info,
+      icon: 'information-circle-outline',
+    },
+  };
+
+  const theme = variants[variant] || variants.error;
 
   return (
     <View style={[styles.container, { backgroundColor: theme.bg }, style]}>
@@ -49,41 +53,42 @@ export default function StatusBanner({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    borderRadius: RADIUS.md,
-    padding: SPACING.sm + 2,
-    marginBottom: SPACING.md,
-  },
-  icon: {
-    marginTop: 2,
-    marginRight: SPACING.sm,
-  },
-  body: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 13,
-    fontFamily: FONTS.bold,
-    marginBottom: 2,
-  },
-  message: {
-    fontSize: 13,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-    lineHeight: 18,
-  },
-  retryBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    marginTop: 6,
-    gap: 4,
-  },
-  retryText: {
-    fontSize: 13,
-    fontFamily: FONTS.bold,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      borderRadius: RADIUS.md,
+      padding: SPACING.sm + 2,
+      marginBottom: SPACING.md,
+    },
+    icon: {
+      marginTop: 2,
+      marginRight: SPACING.sm,
+    },
+    body: {
+      flex: 1,
+    },
+    title: {
+      fontSize: 13,
+      fontFamily: FONTS.bold,
+      marginBottom: 2,
+    },
+    message: {
+      fontSize: 13,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+      lineHeight: 18,
+    },
+    retryBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      marginTop: 6,
+      gap: 4,
+    },
+    retryText: {
+      fontSize: 13,
+      fontFamily: FONTS.bold,
+    },
+  });

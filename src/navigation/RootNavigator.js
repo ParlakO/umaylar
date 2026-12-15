@@ -1,15 +1,16 @@
-// W3 (Routing) & W4 (React Navigation) & W7 (Session/DB Loading) - Rol bazlı navigasyon
+// W3 (Routing) & W4 (React Navigation) & W7 (Session/DB Loading) - Tema & Rol bazlı navigasyon
 import React from 'react';
 import { View, ActivityIndicator, Text, StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../constants/theme';
+import { FONTS } from '../constants/theme';
 import { ROLES } from '../constants/options';
 import { useAuth } from '../context/AuthContext';
 import { useWishes } from '../context/WishContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
 import WebContainer from '../components/WebContainer';
 
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -25,13 +26,34 @@ import AdminModerationScreen from '../screens/admin/AdminModerationScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+function useTabScreenOptions(iconMap) {
+  const { colors } = useTheme();
+  return ({ route }) => ({
+    headerStyle: { backgroundColor: colors.surface },
+    headerTintColor: colors.text,
+    headerShadowVisible: false,
+    headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
+    tabBarStyle: {
+      backgroundColor: colors.surface,
+      borderTopColor: colors.borderLight,
+    },
+    tabBarActiveTintColor: colors.primary,
+    tabBarInactiveTintColor: colors.textSecondary,
+    tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
+    tabBarIcon: ({ color, size }) => (
+      <Ionicons name={iconMap[route.name] || 'ellipse-outline'} size={size} color={color} />
+    ),
+  });
+}
+
 function VolunteerFeedStack() {
   const { t } = useLanguage();
+  const { colors } = useTheme();
   return (
     <Stack.Navigator
       screenOptions={{
-        headerStyle: { backgroundColor: COLORS.surface },
-        headerTintColor: COLORS.text,
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
         headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
       }}
     >
@@ -51,26 +73,15 @@ function VolunteerFeedStack() {
 
 function VolunteerTabs() {
   const { t } = useLanguage();
+  const screenOptions = useTabScreenOptions({
+    Hayaller: 'sparkles-outline',
+    Harita: 'map-outline',
+    Desteklerim: 'heart-outline',
+    Profil: 'person-outline',
+  });
+
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerStyle: { backgroundColor: COLORS.surface },
-        headerTintColor: COLORS.text,
-        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
-        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
-        tabBarIcon: ({ color, size }) => {
-          const icons = {
-            Hayaller: 'sparkles-outline',
-            Harita: 'map-outline',
-            Desteklerim: 'heart-outline',
-            Profil: 'person-outline',
-          };
-          return <Ionicons name={icons[route.name] || 'ellipse-outline'} size={size} color={color} />;
-        },
-      })}
-    >
+    <Tab.Navigator screenOptions={screenOptions}>
       <Tab.Screen
         name="Hayaller"
         component={VolunteerFeedStack}
@@ -97,25 +108,14 @@ function VolunteerTabs() {
 
 function OfficerTabs() {
   const { t } = useLanguage();
+  const screenOptions = useTabScreenOptions({
+    'Kurum Hayalleri': 'list-outline',
+    'Hayal Ekle': 'add-circle-outline',
+    Profil: 'person-outline',
+  });
+
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerStyle: { backgroundColor: COLORS.surface },
-        headerTintColor: COLORS.text,
-        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
-        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
-        tabBarIcon: ({ color, size }) => {
-          const icons = {
-            'Kurum Hayalleri': 'list-outline',
-            'Hayal Ekle': 'add-circle-outline',
-            Profil: 'person-outline',
-          };
-          return <Ionicons name={icons[route.name] || 'ellipse-outline'} size={size} color={color} />;
-        },
-      })}
-    >
+    <Tab.Navigator screenOptions={screenOptions}>
       <Tab.Screen
         name="Kurum Hayalleri"
         component={OfficerWishesScreen}
@@ -137,24 +137,13 @@ function OfficerTabs() {
 
 function AdminTabs() {
   const { t } = useLanguage();
+  const screenOptions = useTabScreenOptions({
+    Moderasyon: 'shield-checkmark-outline',
+    Profil: 'person-outline',
+  });
+
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerStyle: { backgroundColor: COLORS.surface },
-        headerTintColor: COLORS.text,
-        headerTitleStyle: { fontFamily: FONTS.bold, fontSize: 17 },
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
-        tabBarLabelStyle: { fontFamily: FONTS.semiBold, fontSize: 11 },
-        tabBarIcon: ({ color, size }) => {
-          const icons = {
-            Moderasyon: 'shield-checkmark-outline',
-            Profil: 'person-outline',
-          };
-          return <Ionicons name={icons[route.name] || 'ellipse-outline'} size={size} color={color} />;
-        },
-      })}
-    >
+    <Tab.Navigator screenOptions={screenOptions}>
       <Tab.Screen
         name="Moderasyon"
         component={AdminModerationScreen}
@@ -172,18 +161,34 @@ function AdminTabs() {
 export default function RootNavigator() {
   const { user, authLoading } = useAuth();
   const { dbReady } = useWishes();
+  const { colors, isDark } = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   if (authLoading || !dbReady) {
     return (
       <View style={styles.splash}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text style={styles.splashText}>Umaylar hazırlanıyor...</Text>
       </View>
     );
   }
 
+  const baseTheme = isDark ? DarkTheme : DefaultTheme;
+  const navTheme = {
+    ...baseTheme,
+    colors: {
+      ...baseTheme.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+      notification: colors.accent,
+    },
+  };
+
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={navTheme}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!user ? (
           <Stack.Screen name="Login" component={LoginScreen} />
@@ -217,17 +222,18 @@ export default function RootNavigator() {
   );
 }
 
-const styles = StyleSheet.create({
-  splash: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-  },
-  splashText: {
-    fontSize: 15,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.textSecondary,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    splash: {
+      flex: 1,
+      backgroundColor: colors.background,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 12,
+    },
+    splashText: {
+      fontSize: 15,
+      fontFamily: FONTS.semiBold,
+      color: colors.textSecondary,
+    },
+  });

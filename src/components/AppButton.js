@@ -1,7 +1,8 @@
-// W3 (Props) & W6 (TouchableOpacity) - Tekrar kullanılabilir buton bileşeni
+// W3 (Props) & W6 (TouchableOpacity) - Tema uyumlu tekrar kullanılabilir buton bileşeni
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { FONTS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { useThemedStyles } from '../context/ThemeContext';
 
 export default function AppButton({
   title,
@@ -12,6 +13,7 @@ export default function AppButton({
   accessibilityHint,
   style,
 }) {
+  const styles = useThemedStyles(createStyles);
   const isSecondary = variant === 'secondary';
   const isDanger = variant === 'danger';
   const isOutline = variant === 'outline';
@@ -34,48 +36,42 @@ export default function AppButton({
         style,
       ]}
     >
-      <Text
-        style={[
-          styles.text,
-          isOutline && styles.outlineText,
-        ]}
-      >
-        {title}
-      </Text>
+      <Text style={[styles.text, isOutline && styles.outlineText]}>{title}</Text>
     </TouchableOpacity>
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: COLORS.primary,
-    paddingVertical: 14,
-    paddingHorizontal: SPACING.md,
-    borderRadius: RADIUS.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...SHADOWS.sm,
-  },
-  secondary: {
-    backgroundColor: COLORS.accent,
-  },
-  danger: {
-    backgroundColor: COLORS.danger,
-  },
-  outline: {
-    backgroundColor: 'transparent',
-    borderWidth: 1.5,
-    borderColor: COLORS.primary,
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  text: {
-    color: COLORS.white,
-    fontSize: 15,
-    fontFamily: FONTS.semiBold,
-  },
-  outlineText: {
-    color: COLORS.primary,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    button: {
+      backgroundColor: colors.primary,
+      paddingVertical: 14,
+      paddingHorizontal: SPACING.md,
+      borderRadius: RADIUS.md,
+      alignItems: 'center',
+      justifyContent: 'center',
+      ...SHADOWS.sm,
+    },
+    secondary: {
+      backgroundColor: colors.accent,
+    },
+    danger: {
+      backgroundColor: colors.danger,
+    },
+    outline: {
+      backgroundColor: 'transparent',
+      borderWidth: 1.5,
+      borderColor: colors.primary,
+    },
+    disabled: {
+      opacity: 0.5,
+    },
+    text: {
+      color: colors.white,
+      fontSize: 15,
+      fontFamily: FONTS.semiBold,
+    },
+    outlineText: {
+      color: colors.primary,
+    },
+  });

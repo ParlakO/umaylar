@@ -22,14 +22,31 @@ async function writeJson(key, value) {
   }
 }
 
+function mergeById(existingList, seedList) {
+  const existingIds = new Set(existingList.map((item) => item.id));
+  const missing = seedList.filter((item) => !existingIds.has(item.id));
+  return missing.length > 0 ? [...existingList, ...missing] : existingList;
+}
+
 export async function initDatabase() {
-  const existingWishes = await AsyncStorage.getItem(WISHES_KEY);
-  if (!existingWishes) {
+  const existingWishes = await readJson(WISHES_KEY, null);
+  if (!Array.isArray(existingWishes)) {
     await writeJson(WISHES_KEY, INITIAL_WISHES);
+  } else {
+    const mergedWishes = mergeById(existingWishes, INITIAL_WISHES);
+    if (mergedWishes.length !== existingWishes.length) {
+      await writeJson(WISHES_KEY, mergedWishes);
+    }
   }
-  const existingSupports = await AsyncStorage.getItem(SUPPORTS_KEY);
-  if (!existingSupports) {
+
+  const existingSupports = await readJson(SUPPORTS_KEY, null);
+  if (!Array.isArray(existingSupports)) {
     await writeJson(SUPPORTS_KEY, INITIAL_SUPPORTS);
+  } else {
+    const mergedSupports = mergeById(existingSupports, INITIAL_SUPPORTS);
+    if (mergedSupports.length !== existingSupports.length) {
+      await writeJson(SUPPORTS_KEY, mergedSupports);
+    }
   }
   return true;
 }

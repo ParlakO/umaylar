@@ -12,9 +12,10 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
+import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
 import { DREAM_TYPES, SUPPORT_TYPES, WISH_STATUS } from '../../constants/options';
 import { useWishes } from '../../context/WishContext';
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
 import { filterWishes } from '../../utils/validators';
 import WishCard from '../../components/WishCard';
 import EmptyState from '../../components/EmptyState';
@@ -22,6 +23,9 @@ import StatusBanner from '../../components/StatusBanner';
 
 export default function VolunteerFeedScreen({ navigation }) {
   const { wishes, dbReady, dbError, reloadData } = useWishes();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+
   const [dreamType, setDreamType] = useState('all');
   const [supportType, setSupportType] = useState('all');
   const [query, setQuery] = useState('');
@@ -41,7 +45,6 @@ export default function VolunteerFeedScreen({ navigation }) {
     setRefreshing(false);
   };
 
-  // Gönüllüler yalnızca admin onayından geçmiş hayalleri görür
   const visibleWishes = useMemo(() => {
     const publicWishes = wishes.filter(
       (w) =>
@@ -55,17 +58,17 @@ export default function VolunteerFeedScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.searchBox}>
-        <Ionicons name="search-outline" size={18} color={COLORS.textSecondary} />
+        <Ionicons name="search-outline" size={18} color={colors.textSecondary} />
         <TextInput
           value={query}
           onChangeText={setQuery}
           placeholder="Hayal veya şehir ara..."
-          placeholderTextColor={COLORS.textSecondary}
+          placeholderTextColor={colors.textSecondary}
           style={styles.searchInput}
         />
         {query ? (
           <TouchableOpacity onPress={() => setQuery('')}>
-            <Ionicons name="close-circle" size={18} color={COLORS.textSecondary} />
+            <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
           </TouchableOpacity>
         ) : null}
       </View>
@@ -121,7 +124,7 @@ export default function VolunteerFeedScreen({ navigation }) {
 
       {!dbReady ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.loadingLabel}>Hayaller yükleniyor...</Text>
         </View>
       ) : (
@@ -133,8 +136,8 @@ export default function VolunteerFeedScreen({ navigation }) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={handleRefresh}
-              colors={[COLORS.primary]}
-              tintColor={COLORS.primary}
+              colors={[colors.primary]}
+              tintColor={colors.primary}
             />
           }
           renderItem={({ item }) => (
@@ -162,81 +165,82 @@ export default function VolunteerFeedScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.surface,
-    marginHorizontal: SPACING.md,
-    marginTop: SPACING.md,
-    paddingHorizontal: 14,
-    borderRadius: RADIUS.md,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    ...SHADOWS.sm,
-  },
-  searchInput: {
-    flex: 1,
-    paddingVertical: 11,
-    paddingHorizontal: 8,
-    fontSize: 15,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-  },
-  filterRow: {
-    maxHeight: 50,
-    marginTop: SPACING.sm,
-  },
-  filterContent: {
-    paddingHorizontal: SPACING.md,
-    alignItems: 'center',
-    gap: 8,
-  },
-  chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.full,
-    backgroundColor: COLORS.surface,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  chipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  chipAccent: {
-    backgroundColor: COLORS.accent,
-    borderColor: COLORS.accent,
-  },
-  chipText: {
-    fontSize: 13,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.textSecondary,
-  },
-  chipTextActive: {
-    color: COLORS.white,
-  },
-  listContent: {
-    padding: SPACING.md,
-    paddingBottom: SPACING.xl,
-  },
-  bannerWrap: {
-    paddingHorizontal: SPACING.md,
-    paddingTop: SPACING.sm,
-  },
-  loadingContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-  },
-  loadingLabel: {
-    fontSize: 14,
-    fontFamily: FONTS.medium,
-    color: COLORS.textSecondary,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    searchBox: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.surface,
+      marginHorizontal: SPACING.md,
+      marginTop: SPACING.md,
+      paddingHorizontal: 14,
+      borderRadius: RADIUS.md,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      ...SHADOWS.sm,
+    },
+    searchInput: {
+      flex: 1,
+      paddingVertical: 11,
+      paddingHorizontal: 8,
+      fontSize: 15,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+    },
+    filterRow: {
+      maxHeight: 50,
+      marginTop: SPACING.sm,
+    },
+    filterContent: {
+      paddingHorizontal: SPACING.md,
+      alignItems: 'center',
+      gap: 8,
+    },
+    chip: {
+      paddingHorizontal: 14,
+      paddingVertical: 7,
+      borderRadius: RADIUS.full,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    chipActive: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    chipAccent: {
+      backgroundColor: colors.accent,
+      borderColor: colors.accent,
+    },
+    chipText: {
+      fontSize: 13,
+      fontFamily: FONTS.semiBold,
+      color: colors.textSecondary,
+    },
+    chipTextActive: {
+      color: colors.white,
+    },
+    listContent: {
+      padding: SPACING.md,
+      paddingBottom: SPACING.xl,
+    },
+    bannerWrap: {
+      paddingHorizontal: SPACING.md,
+      paddingTop: SPACING.sm,
+    },
+    loadingContainer: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+    },
+    loadingLabel: {
+      fontSize: 14,
+      fontFamily: FONTS.medium,
+      color: colors.textSecondary,
+    },
+  });

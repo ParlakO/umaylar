@@ -10,10 +10,11 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
-import { STATUS_META, WISH_STATUS } from '../../constants/options';
+import { FONTS, RADIUS, SHADOWS, SPACING } from '../../constants/theme';
+import { getStatusMeta, WISH_STATUS } from '../../constants/options';
 import { useAuth } from '../../context/AuthContext';
 import { useWishes } from '../../context/WishContext';
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
 import { validateSupportFormFields } from '../../utils/validators';
 import { fetchCityInfo } from '../../services/locationApi';
 import Badge from '../../components/Badge';
@@ -26,6 +27,8 @@ export default function WishDetailScreen({ route, navigation }) {
   const { wishId } = route.params;
   const { user } = useAuth();
   const { wishes, pledgeSupport } = useWishes();
+  const { colors, isDark } = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   const [message, setMessage] = useState('');
   const [contactNote, setContactNote] = useState(user?.email || '');
@@ -74,7 +77,7 @@ export default function WishDetailScreen({ route, navigation }) {
     );
   }
 
-  const statusInfo = STATUS_META[wish.status] || STATUS_META.open;
+  const statusInfo = getStatusMeta(wish.status, isDark);
   const isOpen = wish.status === WISH_STATUS.OPEN;
 
   const clearFieldError = (field) => {
@@ -137,16 +140,15 @@ export default function WishDetailScreen({ route, navigation }) {
         </View>
       </View>
 
-      {/* W8: Açık API'den canlı şehir/konum bilgisi */}
       <View style={styles.locationCard}>
         <View style={styles.locationHeader}>
-          <Ionicons name="map-outline" size={18} color={COLORS.primary} />
+          <Ionicons name="map-outline" size={18} color={colors.primary} />
           <Text style={styles.locationTitle}>Şehir ve Konum Özeti</Text>
         </View>
 
         {cityLoading ? (
           <View style={styles.loadingRow}>
-            <ActivityIndicator size="small" color={COLORS.primary} />
+            <ActivityIndicator size="small" color={colors.primary} />
             <Text style={styles.loadingText}>{wish.city} konum bilgileri alınıyor...</Text>
           </View>
         ) : cityError ? (
@@ -161,7 +163,8 @@ export default function WishDetailScreen({ route, navigation }) {
           <View style={styles.locationDetails}>
             <Text style={styles.locationText}>
               Konum: {cityInfo.name}
-              {cityInfo.admin1 && cityInfo.admin1 !== cityInfo.name ? `, ${cityInfo.admin1}` : ''} ({cityInfo.country})
+              {cityInfo.admin1 && cityInfo.admin1 !== cityInfo.name ? `, ${cityInfo.admin1}` : ''} (
+              {cityInfo.country})
             </Text>
             <Text style={styles.locationSubtext}>
               Koordinat: {cityInfo.latitude.toFixed(3)}°K, {cityInfo.longitude.toFixed(3)}°D
@@ -229,154 +232,155 @@ export default function WishDetailScreen({ route, navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  content: {
-    padding: SPACING.md,
-    paddingBottom: SPACING.xl,
-  },
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: COLORS.background,
-  },
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md + 2,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    marginBottom: SPACING.md,
-    ...SHADOWS.sm,
-  },
-  wishPhoto: {
-    width: '100%',
-    height: 190,
-    borderRadius: RADIUS.md,
-    marginBottom: SPACING.sm,
-    backgroundColor: COLORS.border,
-  },
-  title: {
-    fontSize: 21,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-    marginTop: SPACING.sm,
-    marginBottom: SPACING.sm,
-  },
-  description: {
-    fontSize: 15,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-    lineHeight: 23,
-    marginBottom: SPACING.md,
-  },
-  metaGrid: {
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderLight,
-    paddingTop: SPACING.sm,
-    gap: 6,
-  },
-  metaItem: {
-    fontSize: 14,
-    fontFamily: FONTS.medium,
-    color: COLORS.textSecondary,
-  },
-  locationCard: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    marginBottom: SPACING.md,
-    ...SHADOWS.sm,
-  },
-  locationHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginBottom: 6,
-  },
-  locationTitle: {
-    fontSize: 14,
-    fontFamily: FONTS.bold,
-    color: COLORS.primary,
-  },
-  loadingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 4,
-  },
-  loadingText: {
-    fontSize: 13,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-  },
-  locationDetails: {
-    gap: 4,
-  },
-  locationText: {
-    fontSize: 14,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-  },
-  locationSubtext: {
-    fontSize: 13,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-  },
-  thankYouBox: {
-    backgroundColor: COLORS.successBg,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    marginBottom: SPACING.md,
-  },
-  thankYouTitle: {
-    fontSize: 14,
-    fontFamily: FONTS.bold,
-    color: COLORS.success,
-    marginBottom: 4,
-  },
-  thankYouText: {
-    fontSize: 14,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-    lineHeight: 20,
-  },
-  formCard: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md + 2,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    ...SHADOWS.sm,
-  },
-  formTitle: {
-    fontSize: 17,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-    marginBottom: 4,
-  },
-  formSubtitle: {
-    fontSize: 13,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-    marginBottom: SPACING.md,
-    lineHeight: 19,
-  },
-  closedBox: {
-    backgroundColor: COLORS.primaryLight,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-  },
-  closedText: {
-    fontSize: 14,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.primary,
-    textAlign: 'center',
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      padding: SPACING.md,
+      paddingBottom: SPACING.xl,
+    },
+    center: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md + 2,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      marginBottom: SPACING.md,
+      ...SHADOWS.sm,
+    },
+    wishPhoto: {
+      width: '100%',
+      height: 190,
+      borderRadius: RADIUS.md,
+      marginBottom: SPACING.sm,
+      backgroundColor: colors.border,
+    },
+    title: {
+      fontSize: 21,
+      fontFamily: FONTS.bold,
+      color: colors.text,
+      marginTop: SPACING.sm,
+      marginBottom: SPACING.sm,
+    },
+    description: {
+      fontSize: 15,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+      lineHeight: 23,
+      marginBottom: SPACING.md,
+    },
+    metaGrid: {
+      borderTopWidth: 1,
+      borderTopColor: colors.borderLight,
+      paddingTop: SPACING.sm,
+      gap: 6,
+    },
+    metaItem: {
+      fontSize: 14,
+      fontFamily: FONTS.medium,
+      color: colors.textSecondary,
+    },
+    locationCard: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      marginBottom: SPACING.md,
+      ...SHADOWS.sm,
+    },
+    locationHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginBottom: 6,
+    },
+    locationTitle: {
+      fontSize: 14,
+      fontFamily: FONTS.bold,
+      color: colors.primary,
+    },
+    loadingRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      paddingVertical: 4,
+    },
+    loadingText: {
+      fontSize: 13,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+    },
+    locationDetails: {
+      gap: 4,
+    },
+    locationText: {
+      fontSize: 14,
+      fontFamily: FONTS.semiBold,
+      color: colors.text,
+    },
+    locationSubtext: {
+      fontSize: 13,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+    },
+    thankYouBox: {
+      backgroundColor: colors.successBg,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+      marginBottom: SPACING.md,
+    },
+    thankYouTitle: {
+      fontSize: 14,
+      fontFamily: FONTS.bold,
+      color: colors.success,
+      marginBottom: 4,
+    },
+    thankYouText: {
+      fontSize: 14,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+      lineHeight: 20,
+    },
+    formCard: {
+      backgroundColor: colors.surface,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md + 2,
+      borderWidth: 1,
+      borderColor: colors.borderLight,
+      ...SHADOWS.sm,
+    },
+    formTitle: {
+      fontSize: 17,
+      fontFamily: FONTS.bold,
+      color: colors.text,
+      marginBottom: 4,
+    },
+    formSubtitle: {
+      fontSize: 13,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+      marginBottom: SPACING.md,
+      lineHeight: 19,
+    },
+    closedBox: {
+      backgroundColor: colors.primaryLight,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+    },
+    closedText: {
+      fontSize: 14,
+      fontFamily: FONTS.semiBold,
+      color: colors.primaryDark,
+      textAlign: 'center',
+    },
+  });

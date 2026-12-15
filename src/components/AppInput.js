@@ -1,7 +1,8 @@
-// W3 (Forms) & W6 (TextInput) & W8 (Inline Validation) - Etiketli metin girişi bileşeni
+// W3 (Forms) & W6 (TextInput) & W8 (Inline Validation) - Tema uyumlu etiketli metin girişi
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
-import { COLORS, FONTS, RADIUS, SPACING } from '../constants/theme';
+import { FONTS, RADIUS, SPACING } from '../constants/theme';
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
 
 export default function AppInput({
   label,
@@ -14,6 +15,9 @@ export default function AppInput({
   helperText,
   style,
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+
   return (
     <View style={[styles.wrapper, style]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
@@ -21,7 +25,7 @@ export default function AppInput({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={COLORS.textSecondary}
+        placeholderTextColor={colors.textSecondary}
         multiline={multiline}
         keyboardType={keyboardType}
         style={[
@@ -39,45 +43,46 @@ export default function AppInput({
   );
 }
 
-const styles = StyleSheet.create({
-  wrapper: {
-    marginBottom: SPACING.md,
-  },
-  label: {
-    fontSize: 14,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-    marginBottom: 6,
-  },
-  input: {
-    backgroundColor: COLORS.surface,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.md,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    fontFamily: FONTS.regular,
-    color: COLORS.text,
-  },
-  inputError: {
-    borderColor: COLORS.danger,
-    backgroundColor: '#FFF8F8',
-  },
-  multiline: {
-    minHeight: 92,
-    textAlignVertical: 'top',
-  },
-  errorText: {
-    fontSize: 12,
-    fontFamily: FONTS.medium,
-    color: COLORS.danger,
-    marginTop: 4,
-  },
-  helperText: {
-    fontSize: 12,
-    fontFamily: FONTS.regular,
-    color: COLORS.textSecondary,
-    marginTop: 4,
-  },
-});
+const createStyles = (colors) =>
+  StyleSheet.create({
+    wrapper: {
+      marginBottom: SPACING.md,
+    },
+    label: {
+      fontSize: 14,
+      fontFamily: FONTS.semiBold,
+      color: colors.text,
+      marginBottom: 6,
+    },
+    input: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: RADIUS.md,
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+      fontSize: 15,
+      fontFamily: FONTS.regular,
+      color: colors.text,
+    },
+    inputError: {
+      borderColor: colors.danger,
+      backgroundColor: colors.dangerBg,
+    },
+    multiline: {
+      minHeight: 92,
+      textAlignVertical: 'top',
+    },
+    errorText: {
+      fontSize: 12,
+      fontFamily: FONTS.medium,
+      color: colors.danger,
+      marginTop: 4,
+    },
+    helperText: {
+      fontSize: 12,
+      fontFamily: FONTS.regular,
+      color: colors.textSecondary,
+      marginTop: 4,
+    },
+  });
